@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATH 136 — Full Course Tutor</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    tags: 'ams',
+    packages: {'[+]': ['boldsymbol']}
+  },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2;--bg2:#ffffff;--bg3:#f0efe9;--bg4:#e8e7e0;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--border3:rgba(0,0,0,0.22);
+  --text:#1a1916;--text2:#5a5850;--text3:#9a9890;
+  --accent:#c84b2f;--accent2:#a03820;--accent-bg:rgba(200,75,47,0.08);--accent-border:rgba(200,75,47,0.22);
+  --green:#2d7a4f;--green-bg:rgba(45,122,79,0.08);--green-border:rgba(45,122,79,0.22);
+  --red:#c0392b;--red-bg:rgba(192,57,43,0.08);--red-border:rgba(192,57,43,0.22);
+  --amber:#b45309;--amber-bg:rgba(180,83,9,0.08);--amber-border:rgba(180,83,9,0.22);
+  --blue:#1d4e89;--blue-bg:rgba(29,78,137,0.07);--blue-border:rgba(29,78,137,0.2);
+  --mono:'IBM Plex Mono',monospace;--serif:'Fraunces',serif;--sans:'DM Sans',sans-serif;
+  --sidebar:230px;--r:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.shell{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.sidebar-scroll{flex:1;overflow-y:auto;padding-bottom:1rem}
+.sidebar-scroll::-webkit-scrollbar{width:3px}
+.sidebar-scroll::-webkit-scrollbar-track{background:transparent}
+.sidebar-scroll::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{padding:12px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2);flex-shrink:0;gap:16px}
+.content{flex:1;overflow-y:auto;padding:28px 32px 60px}
+.content::-webkit-scrollbar{width:4px}
+.content::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* SIDEBAR */
+.brand{padding:18px 16px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.brand-name{font-family:var(--serif);font-size:17px;font-weight:400;color:var(--text);letter-spacing:-0.01em}
+.brand-sub{font-size:11px;color:var(--text3);margin-top:3px;font-family:var(--mono)}
+.nav-group{padding:10px 14px 4px;font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em}
+.nav-item{display:flex;align-items:center;gap:9px;padding:7px 14px;cursor:pointer;font-size:13px;color:var(--text2);border-left:2px solid transparent;transition:all 0.12s;user-select:none}
+.nav-item:hover{color:var(--text);background:var(--bg3)}
+.nav-item.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-bg);font-weight:500}
+.nav-dot{width:5px;height:5px;border-radius:50%;background:var(--border2);flex-shrink:0;transition:all 0.2s}
+.nav-dot.done{background:var(--green)}
+.nav-dot.inprog{background:var(--amber)}
+.sidebar-footer{flex-shrink:0;padding:14px 16px;border-top:1px solid var(--border);background:var(--bg2)}
+.countdown-box{background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:var(--r);padding:10px 12px}
+.cd-label{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;font-weight:500}
+.cd-time{font-family:var(--mono);font-size:16px;color:var(--text);margin-top:2px;font-weight:500}
+.cd-sub{font-size:11px;color:var(--text3);margin-top:1px}
+
+/* TOPBAR */
+.page-title{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.xp-wrap{display:flex;align-items:center;gap:8px}
+.xp-lbl{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.xp-track{width:100px;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.xp-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.5s ease}
+.xp-n{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:500;min-width:28px}
+.mode-toggle{display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px}
+.mode-btn{padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;border:none;background:transparent;color:var(--text3);font-family:var(--sans);transition:all 0.12s;font-weight:500}
+.mode-btn.active{background:var(--bg2);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+
+/* SCREENS */
+.screen{display:none;animation:fadeUp 0.2s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME */
+.home-header{margin-bottom:24px}
+.home-title{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--text);line-height:1.2;margin-bottom:6px}
+.home-title em{font-style:italic;color:var(--accent)}
+.home-sub{font-size:14px;color:var(--text2);line-height:1.6;max-width:560px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.stat-val{font-family:var(--mono);font-size:22px;font-weight:400;color:var(--text)}
+.stat-lbl{font-size:11px;color:var(--text3);margin-top:3px}
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.topic-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden}
+.topic-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--border2);transition:background 0.2s}
+.topic-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.topic-card:hover::before{background:var(--accent)}
+.topic-card.complete::before{background:var(--green)}
+.topic-card.inprog::before{background:var(--amber)}
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px;gap:8px}
+.tc-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3}
+.tc-badge{font-size:10px;padding:2px 8px;border-radius:99px;font-family:var(--mono);white-space:nowrap;flex-shrink:0}
+.b-today{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.b-thu{background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
+.b-done{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.tc-desc{font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:10px}
+.tc-bar{height:2px;background:var(--bg3);border-radius:1px;overflow:hidden}
+.tc-bar-fill{height:100%;background:var(--accent);border-radius:1px;transition:width 0.4s ease}
+.tc-stats{display:flex;gap:12px;margin-top:8px}
+.tc-stat{font-size:11px;color:var(--text3);font-family:var(--mono)}
+
+/* LESSON */
+.lesson-wrap{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;max-width:1100px}
+.lesson-main{min-width:0}
+.lesson-side{position:sticky;top:0}
+.ls-heading{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--text);margin-bottom:6px;line-height:1.2}
+.ls-intro{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:20px;max-width:580px}
+.section-label{font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;margin-top:22px}
+.section-label:first-child{margin-top:0}
+
+/* CONCEPT BOXES */
+.info-box{background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.info-box p{font-size:13px;color:var(--blue);line-height:1.65}
+.warn-box{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.warn-box p{font-size:13px;color:var(--amber);line-height:1.65}
+.def-box{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 var(--r) var(--r) 0;padding:12px 14px;margin-bottom:12px}
+.def-box .def-title{font-size:11px;font-weight:500;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;font-family:var(--mono)}
+.def-box p,.def-box li{font-size:13px;color:var(--text2);line-height:1.7}
+.def-box ul{padding-left:15px}
+.def-box li{margin-bottom:3px}
+.concept-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.cc-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:8px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.05em}
+.concept-card p,.concept-card li{font-size:13px;color:var(--text2);line-height:1.7}
+.concept-card ul{padding-left:15px}
+.concept-card li{margin-bottom:4px}
+.concept-card li code,.concept-card p code{font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px;font-size:12px;color:var(--text)}
+.step-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.step-row{display:flex;gap:10px;align-items:flex-start}
+.step-n{width:22px;height:22px;min-width:22px;border-radius:50%;background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;margin-top:1px;font-family:var(--mono)}
+.step-txt{font-size:13px;color:var(--text2);line-height:1.65;padding-top:2px}
+.step-txt code{font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px;font-size:12px;color:var(--text)}
+
+/* INTERACTIVE EXAMPLE */
+.example-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.ex-header{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg3)}
+.ex-title{font-size:12px;font-weight:500;color:var(--text);font-family:var(--mono)}
+.ex-controls{display:flex;gap:6px;align-items:center}
+.ex-btn{padding:4px 10px;border:1px solid var(--border2);border-radius:6px;background:var(--bg2);font-size:11px;color:var(--text2);cursor:pointer;font-family:var(--mono);transition:all 0.12s}
+.ex-btn:hover{border-color:var(--accent);color:var(--accent)}
+.ex-btn:disabled{opacity:0.4;cursor:not-allowed}
+.ex-step-counter{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.ex-body{padding:14px 16px;min-height:80px}
+.ex-step{display:none}
+.ex-step.visible{display:block;animation:fadeUp 0.2s ease}
+.ex-math{font-family:var(--mono);font-size:12px;color:var(--text);line-height:2;white-space:pre;overflow-x:auto;background:var(--bg3);border-radius:6px;padding:10px 12px;margin-bottom:8px}
+.ex-explain{font-size:13px;color:var(--text2);line-height:1.65;padding:8px 12px;background:var(--blue-bg);border-radius:6px;border:1px solid var(--blue-border)}
+.ex-explain span{color:var(--blue)}
+.ex-progress{display:flex;gap:4px;padding:10px 14px;border-top:1px solid var(--border);background:var(--bg3)}
+.ex-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);cursor:pointer;transition:all 0.15s;flex-shrink:0}
+.ex-dot.active{background:var(--accent)}
+.ex-dot.done{background:var(--green)}
+
+/* QUIZ */
+.quiz-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:4px}
+.quiz-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg3)}
+.qtab{padding:9px 14px;font-size:12px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.12s;font-family:var(--mono)}
+.qtab.active{color:var(--accent);border-bottom-color:var(--accent);background:var(--bg2)}
+.quiz-pane{display:none;padding:16px}
+.quiz-pane.active{display:block}
+.q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.q-num{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.q-score-badge{font-size:11px;font-family:var(--mono);color:var(--green)}
+.q-text{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:14px}
+.q-text code{font-family:var(--mono);background:var(--bg3);padding:1px 4px;border-radius:3px;font-size:12px}
+.q-math{font-family:var(--mono);font-size:12px;background:var(--bg3);border-radius:6px;padding:8px 10px;margin-bottom:12px;white-space:pre;overflow-x:auto;line-height:1.8}
+
+/* MCQ */
+.options{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.opt{padding:9px 13px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);font-size:13px;color:var(--text2);cursor:pointer;text-align:left;font-family:var(--sans);transition:all 0.12s;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--accent-border);background:var(--accent-bg);color:var(--text)}
+.opt.correct{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
+.opt.reveal{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.opt:disabled{cursor:default}
+.q-feedback{padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.65;margin-bottom:10px;display:none}
+.q-feedback.show{display:block}
+.fb-good{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
+.fb-bad{background:var(--red-bg);border:1px solid var(--red-border);color:var(--red)}
+.q-nav{display:flex;align-items:center;justify-content:space-between}
+.btn-next{padding:7px 16px;background:var(--accent);border:none;border-radius:7px;font-size:13px;font-weight:500;color:#fff;cursor:pointer;font-family:var(--sans);display:none;transition:opacity 0.15s}
+.btn-next:hover{opacity:0.85}
+.btn-next.show{display:inline-block}
+.q-pts{font-size:11px;color:var(--text3);font-family:var(--mono)}
+
+/* FREE RESPONSE */
+.fr-area{width:100%;min-height:90px;resize:vertical;border:1px solid var(--border2);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:13px;color:var(--text);background:var(--bg);outline:none;transition:border-color 0.15s;line-height:1.7;margin-bottom:10px}
+.fr-area:focus{border-color:var(--accent)}
+.fr-btn{padding:7px 16px;background:transparent;border:1px solid var(--border2);border-radius:7px;font-size:13px;color:var(--text2);cursor:pointer;font-family:var(--sans);transition:all 0.15s;margin-right:6px}
+.fr-btn:hover{border-color:var(--accent);color:var(--accent)}
+.fr-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.fr-btn.primary:hover{opacity:0.85}
+.fr-feedback{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:13px;color:var(--text2);line-height:1.7;display:none}
+.fr-feedback.show{display:block}
+.fr-feedback .model-ans{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin-top:8px;white-space:pre;overflow-x:auto;line-height:1.8}
+
+/* AI TUTOR */
+.tutor-panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:4px}
+.tutor-messages{height:300px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tutor-messages::-webkit-scrollbar{width:3px}
+.tutor-messages::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.msg{max-width:90%;padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.65}
+.msg.user{background:var(--accent-bg);border:1px solid var(--accent-border);color:var(--text);align-self:flex-end;border-radius:10px 10px 2px 10px}
+.msg.ai{background:var(--bg3);border:1px solid var(--border);color:var(--text2);align-self:flex-start;border-radius:10px 10px 10px 2px;white-space:pre-wrap}
+.msg.ai code{font-family:var(--mono);background:var(--bg);padding:1px 4px;border-radius:3px;font-size:12px;color:var(--text)}
+.msg.thinking{opacity:0.6;font-style:italic}
+.tutor-input-row{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--border);background:var(--bg3)}
+.tutor-input{flex:1;border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-family:var(--sans);font-size:13px;color:var(--text);background:var(--bg2);outline:none;transition:border-color 0.15s}
+.tutor-input:focus{border-color:var(--accent)}
+.tutor-send{padding:8px 14px;background:var(--accent);border:none;border-radius:8px;font-size:13px;color:#fff;cursor:pointer;font-family:var(--sans);font-weight:500;transition:opacity 0.15s;flex-shrink:0}
+.tutor-send:hover{opacity:0.85}
+.tutor-send:disabled{opacity:0.5;cursor:not-allowed}
+.tutor-prompts{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px 10px;background:var(--bg3)}
+.tutor-chip{padding:4px 10px;border:1px solid var(--border2);border-radius:99px;font-size:11px;color:var(--text3);cursor:pointer;background:var(--bg2);transition:all 0.12s;font-family:var(--mono)}
+.tutor-chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* LESSON NAV */
+.lesson-footer{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
+.btn-prev,.btn-next-topic{padding:8px 16px;border:1px solid var(--border2);border-radius:8px;font-size:13px;color:var(--text2);cursor:pointer;background:var(--bg2);font-family:var(--sans);transition:all 0.15s}
+.btn-prev:hover,.btn-next-topic:hover{border-color:var(--accent);color:var(--accent)}
+.btn-next-topic{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-next-topic:hover{opacity:0.85;color:#fff}
+.all-done{background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r);padding:12px 14px;margin-top:12px}
+.all-done p{font-size:13px;color:var(--green)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="brand">
+    <div class="brand-name">MATH 136</div>
+    <div class="brand-sub">Linear Algebra — Full Course</div>
+  </div>
+  <div class="sidebar-scroll">
+    <div class="nav-group">Navigation</div>
+    <div class="nav-item active" onclick="nav('home')" id="ni-home"><div class="nav-dot" id="nd-home"></div>Dashboard</div>
+    <div class="nav-group">Unit 1 — Foundations</div>
+    <div class="nav-item" onclick="nav('vectors')" id="ni-vectors"><div class="nav-dot" id="nd-vectors"></div>Vectors + dot product</div>
+    <div class="nav-item" onclick="nav('rref')" id="ni-rref"><div class="nav-dot" id="nd-rref"></div>Linear systems + RREF</div>
+    <div class="nav-group">Unit 2 — Structure</div>
+    <div class="nav-item" onclick="nav('subspaces')" id="ni-subspaces"><div class="nav-dot" id="nd-subspaces"></div>Subspaces + bases</div>
+    <div class="nav-item" onclick="nav('mappings')" id="ni-mappings"><div class="nav-dot" id="nd-mappings"></div>Linear mappings</div>
+    <div class="nav-group">Unit 3 — Matrices</div>
+    <div class="nav-item" onclick="nav('invertibility')" id="ni-invertibility"><div class="nav-dot" id="nd-invertibility"></div>Invertibility + elementary matrices</div>
+    <div class="nav-item" onclick="nav('determinants')" id="ni-determinants"><div class="nav-dot" id="nd-determinants"></div>Determinants</div>
+    <div class="nav-group">Unit 4 — Geometry</div>
+    <div class="nav-item" onclick="nav('orthogonality')" id="ni-orthogonality"><div class="nav-dot" id="nd-orthogonality"></div>Orthogonality + projections</div>
+    <div class="nav-item" onclick="nav('cobasis')" id="ni-cobasis"><div class="nav-dot" id="nd-cobasis"></div>Change of basis</div>
+    <div class="nav-group">Unit 5 — Spectral Theory</div>
+    <div class="nav-item" onclick="nav('eigen')" id="ni-eigen"><div class="nav-dot" id="nd-eigen"></div>Eigenvalues + eigenvectors</div>
+    <div class="nav-item" onclick="nav('diag')" id="ni-diag"><div class="nav-dot" id="nd-diag"></div>Diagonalization</div>
+    <div class="nav-group">Exam Tools</div>
+    <div class="nav-item" onclick="nav('proofs')" id="ni-proofs"><div class="nav-dot" id="nd-proofs"></div>Proof templates</div>
+    <div class="nav-item" onclick="nav('review')" id="ni-review"><div class="nav-dot" id="nd-review"></div>Full exam review</div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="countdown-box">
+      <div class="cd-label">Exam in</div>
+      <div class="cd-time" id="countdown">--h --m</div>
+      <div class="cd-sub">Fri Apr 17 · 12:30pm</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="page-title" id="page-title">Dashboard</div>
+    <div class="topbar-right">
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="mode-learn" onclick="setMode('learn')">Learn</button>
+        <button class="mode-btn" id="mode-quiz" onclick="setMode('quiz')">Quiz</button>
+        <button class="mode-btn" id="mode-tutor" onclick="setMode('tutor')">AI Tutor</button>
+      </div>
+      <div class="xp-wrap">
+        <div class="xp-lbl">XP</div>
+        <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+        <div class="xp-n" id="xp-n">0</div>
+      </div>
+    </div>
+  </div>
+  <div class="content" id="content-area">
+
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="home-header">
+        <div class="home-title">Ready to pass <em>MATH 136</em>?</div>
+        <div class="home-sub">You have the course notes, the quizzes, the midterm. This app has everything else — full concept coverage, interactive examples, MCQ + free response practice, and an AI tutor that knows your course.</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-val" id="s-topics">0/10</div><div class="stat-lbl">Topics visited</div></div>
+        <div class="stat-card"><div class="stat-val" id="s-acc">—</div><div class="stat-lbl">Quiz accuracy</div></div>
+        <div class="stat-card"><div class="stat-val" id="s-streak">0</div><div class="stat-lbl">Correct streak</div></div>
+        <div class="stat-card"><div class="stat-val" id="s-xp">0</div><div class="stat-lbl">XP earned</div></div>
+      </div>
+      <div class="section-label">Study plan — today first, Thursday rest</div>
+      <div class="topic-grid" id="home-topic-grid"></div>
+    </div>
+
+    <!-- DYNAMIC LESSON SCREENS INSERTED BY JS -->
+
+  </div>
+</div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+
+const TOPICS = [
+  {id:'vectors', name:'Vectors + dot product', unit:'Unit 1', badge:'today',
+   intro:'Vectors are ordered lists of numbers that represent points or directions in space. Every other topic in linear algebra is built on top of vector arithmetic.',
+   concepts:[
+     {title:'What is a vector?',body:`A vector \\(\\vec{v} \\in \\mathbb{R}^n\\) is simply an ordered list of \\(n\\) real numbers written as a column:
+\\[\\vec{v} = \\begin{bmatrix}v_1 \\ v_2 \\ \\vdots \\ v_n\\end{bmatrix}\\]
+The number \\(n\\) is the dimension. \\(\\mathbb{R}^2\\) is the plane, \\(\\mathbb{R}^3\\) is 3D space.
+
+Two vectors are equal only if ALL their entries match. Order matters.
+
+Basic operations:
+• Addition: \\(\\vec{u}+\\vec{v} = [u_1+v_1, u_2+v_2, \\ldots, u_n+v_n]^T\\) — add entry-by-entry
+• Scalar mult: \\(c\\vec{v} = [cv_1, cv_2, \\ldots, cv_n]^T\\) — multiply every entry by \\(c\\)
+• Subtraction: \\(\\vec{u}-\\vec{v} = \\vec{u}+(-1)\\vec{v}\\)
+
+The zero vector \\(\\vec{0} = [0,0,\\ldots,0]^T\\) acts like the number 0.`},
+     {title:'Length (norm) and unit vectors',body:`The length (norm) of \\(\\vec{v}\\) is:
+\\[\\|\\vec{v}\\| = \\sqrt{v_1^2 + v_2^2 + \\cdots + v_n^2}\\]
+This is just the Pythagorean theorem extended to \\(n\\) dimensions.
+
+A unit vector has length exactly 1. To create a unit vector pointing in the direction of \\(\\vec{v}\\):
+\\[\\hat{v} = \\frac{\\vec{v}}{\\|\\vec{v}\\|}\\]
+This process is called normalizing. It only works when \\(\\vec{v} \\neq \\vec{0}\\).
+
+Example: \\(\\vec{v} = [3, 4]^T\\) has \\(\\|\\vec{v}\\| = \\sqrt{9+16} = 5\\), so \\(\\hat{v} = [3/5, 4/5]^T\\).`},
+     {title:'The dot product',body:`The dot product of \\(\\vec{u}\\) and \\(\\vec{v}\\) in \\(\\mathbb{R}^n\\) is a SCALAR (single number):
+\\[\\vec{u} \\cdot \\vec{v} = u_1v_1 + u_2v_2 + \\cdots + u_nv_n\\]
+Multiply matching entries, then add everything up.
+
+The geometric formula connects this to angles:
+\\[\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\|\\,\\|\\vec{v}\\|\\cos\\theta\\]
+where \\(\\theta\\) is the angle between the vectors (always between 0 and \\(\\pi\\)).
+
+Critical consequences:
+• If \\(\\vec{u} \\cdot \\vec{v} = 0\\), then \\(\\cos\\theta = 0\\), so \\(\\theta = 90°\\) — the vectors are ORTHOGONAL (perpendicular).
+• \\(\\vec{v} \\cdot \\vec{v} = \\|\\vec{v}\\|^2\\) — dot a vector with itself = squared length.
+• Dot product is commutative: \\(\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{u}\\).
+• Dot product is bilinear (linear in each argument separately).`},
+     {title:'Projections',body:`The projection of \\(\\vec{u}\\) ONTO \\(\\vec{v}\\) is the shadow of \\(\\vec{u}\\) that falls along \\(\\vec{v}\\):
+\\[\\text{proj}_{\\vec{v}}(\\vec{u}) = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{v}\\|^2}\\,\\vec{v}\\]
+The scalar \\(\\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{v}\\|^2}\\) is how much of \\(\\vec{v}\\) you need.
+
+The perpendicular component is everything left over after subtracting the shadow:
+\\[\\text{perp}_{\\vec{v}}(\\vec{u}) = \\vec{u} - \\text{proj}_{\\vec{v}}(\\vec{u})\\]
+Always check: \\(\\text{perp}_{\\vec{v}}(\\vec{u}) \\cdot \\vec{v} = 0\\). This must be zero.
+
+Decomposition: any \\(\\vec{u}\\) splits as \\(\\vec{u} = \\underbrace{\\text{proj}_{\\vec{v}}(\\vec{u})}_{\\text{along }\\vec{v}} + \\underbrace{\\text{perp}_{\\vec{v}}(\\vec{u})}_{\\perp\\text{ to }\\vec{v}}\\)`},
+     {title:'Cross product (ℝ³ only)',body:`The cross product \\(\\vec{u} \\times \\vec{v}\\) only works in \\(\\mathbb{R}^3\\) and gives a VECTOR (not a scalar):
+\\[\\vec{u} \\times \\vec{v} = \\begin{bmatrix}u_2v_3 - u_3v_2 \\ u_3v_1 - u_1v_3 \\ u_1v_2 - u_2v_1\\end{bmatrix}\\]
+Remember the pattern with the \\(3\\times 3\\) determinant:
+\\[\\vec{u}\\times\\vec{v} = \\det\\begin{bmatrix}\\vec{i}&\\vec{j}&\\vec{k}\\u_1&u_2&u_3\\v_1&v_2&v_3\\end{bmatrix}\\]
+
+Key properties:
+• \\(\\vec{u}\\times\\vec{v}\\) is perpendicular to BOTH \\(\\vec{u}\\) and \\(\\vec{v}\\)
+• \\(\\|\\vec{u}\\times\\vec{v}\\| = \\|\\vec{u}\\|\\|\\vec{v}\\|\\sin\\theta\\) = area of the parallelogram spanned by \\(\\vec{u},\\vec{v}\\)
+• \\(\\vec{u}\\times\\vec{v} = \\vec{0}\\) iff \\(\\vec{u}\\) and \\(\\vec{v}\\) are parallel
+• Anti-commutative: \\(\\vec{u}\\times\\vec{v} = -(\\vec{v}\\times\\vec{u})\\). Order matters!`}
+   ],
+   examples:[
+     {title:'Dot product, norm, and angle',steps:[
+       {math:`\\(\\vec{u} = \\begin{bmatrix}1\\2\\2\\end{bmatrix},\\quad \\vec{v} = \\begin{bmatrix}0\\1\\1\\end{bmatrix}\\)`,explain:'Two vectors in ℝ³. We will compute the dot product and the angle between them.'},
+       {math:`\\(\\vec{u}\\cdot\\vec{v} = (1)(0)+(2)(1)+(2)(1) = 0+2+2 = 4\\)`,explain:'Multiply matching entries and add. The result is a single number.'},
+       {math:`\\(\\|\\vec{u}\\| = \\sqrt{1^2+2^2+2^2} = \\sqrt{1+4+4} = \\sqrt{9} = 3\\)\n\\(\\|\\vec{v}\\| = \\sqrt{0^2+1^2+1^2} = \\sqrt{2}\\)`,explain:'Compute the length (norm) of each vector using the Pythagorean formula.'},
+       {math:`\\(\\cos\\theta = \\frac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{u}\\|\\,\\|\\vec{v}\\|} = \\frac{4}{3\\sqrt{2}} = \\frac{2\\sqrt{2}}{3}\\)`,explain:'Rearrange the geometric dot product formula to isolate cos θ.'},
+       {math:`\\(\\theta = \\arccos\\!\\left(\\frac{2\\sqrt{2}}{3}\\right) \\approx 0.3398 \\text{ rad} \\approx 19.47°\\)`,explain:'The angle between these two vectors. Since it is not 90°, they are not orthogonal.'}
+     ]},
+     {title:'Projection and perpendicular decomposition',steps:[
+       {math:`\\(\\vec{u} = \\begin{bmatrix}3\\1\\end{bmatrix},\\quad \\vec{v} = \\begin{bmatrix}2\\0\\end{bmatrix}\\)`,explain:'We decompose u into the component along v and the component perpendicular to v.'},
+       {math:`\\(\\vec{u}\\cdot\\vec{v} = 3(2)+1(0) = 6\\)\n\\(\\|\\vec{v}\\|^2 = 2^2+0^2 = 4\\)`,explain:'Compute the numerator and denominator of the projection formula separately.'},
+       {math:`\\(\\text{proj}_{\\vec{v}}(\\vec{u}) = \\frac{6}{4}\\begin{bmatrix}2\\0\\end{bmatrix} = \\frac{3}{2}\\begin{bmatrix}2\\0\\end{bmatrix} = \\begin{bmatrix}3\\0\\end{bmatrix}\\)`,explain:'This is the "shadow" of u along v. It points in the same direction as v.'},
+       {math:`\\(\\text{perp}_{\\vec{v}}(\\vec{u}) = \\begin{bmatrix}3\\1\\end{bmatrix}-\\begin{bmatrix}3\\0\\end{bmatrix} = \\begin{bmatrix}0\\1\\end{bmatrix}\\)`,explain:'Subtract the shadow from u to get the perpendicular piece.'},
+       {math:`\\(\\text{Check: }\\begin{bmatrix}0\\1\\end{bmatrix}\\cdot\\begin{bmatrix}2\\0\\end{bmatrix} = 0(2)+1(0) = 0\\;\\checkmark\\)`,explain:'The perpendicular piece must be orthogonal to v. Always verify this!'}
+     ]}
+   ],
+   mcq:[
+     {q:'\\(\\vec{u}=[1,2,3]^T\\) and \\(\\vec{v}=[2,-1,0]^T\\). Compute \\(\\vec{u}\\cdot\\vec{v}\\). Are they orthogonal?',opts:['\\(\\vec{u}\\cdot\\vec{v}=0\\); yes, orthogonal','\\(\\vec{u}\\cdot\\vec{v}=4\\); not orthogonal','\\(\\vec{u}\\cdot\\vec{v}=2\\); not orthogonal','\\(\\vec{u}\\cdot\\vec{v}=0\\); not orthogonal'],ans:0,exp:'\\(\\vec{u}\\cdot\\vec{v} = 1(2)+2(-1)+3(0) = 2-2+0 = 0\\). Since the dot product equals zero, the angle between them is 90° — they ARE orthogonal. Orthogonal = perpendicular = dot product is zero.'},
+     {q:'\\(\\text{proj}_{\\vec{v}}(\\vec{u})\\) where \\(\\vec{u}=[3,4]^T\\) and \\(\\vec{v}=[1,0]^T\\). What is it?',opts:['\\([3,0]^T\\)','\\([0,4]^T\\)','\\([3,4]^T\\)','\\([1,0]^T\\)'],ans:0,exp:'\\(\\vec{u}\\cdot\\vec{v}=3\\), \\(\\|\\vec{v}\\|^2=1\\). So \\(\\text{proj} = (3/1)[1,0]^T = [3,0]^T\\). Projecting onto \\([1,0]^T\\) (the x-axis) just extracts the x-component and zeroes out y. Geometrically this is the horizontal shadow.'},
+     {q:'When does \\(\\|\\vec{u}+\\vec{v}\\|^2 = \\|\\vec{u}\\|^2+\\|\\vec{v}\\|^2\\)?',opts:['Always','When \\(\\vec{u}\\cdot\\vec{v}=0\\) (vectors are orthogonal)','When \\(\\|\\vec{u}\\|=\\|\\vec{v}\\|\\)','Never'],ans:1,exp:'Expand: \\(\\|\\vec{u}+\\vec{v}\\|^2 = (\\vec{u}+\\vec{v})\\cdot(\\vec{u}+\\vec{v}) = \\|\\vec{u}\\|^2+2(\\vec{u}\\cdot\\vec{v})+\\|\\vec{v}\\|^2\\). The middle term \\(2(\\vec{u}\\cdot\\vec{v})\\) vanishes iff \\(\\vec{u}\\cdot\\vec{v}=0\\). This is the Pythagorean theorem in \\(\\mathbb{R}^n\\): right angle ↔ \\(\\|\\text{hypotenuse}\\|^2 = \\|\\text{leg}_1\\|^2+\\|\\text{leg}_2\\|^2\\).'},
+     {q:'\\(\\vec{u}\\times\\vec{v} = \\vec{0}\\). What does this mean geometrically?',opts:['\\(\\vec{u}\\) and \\(\\vec{v}\\) are orthogonal','\\(\\vec{u}\\) and \\(\\vec{v}\\) are parallel (one is a scalar multiple of the other)','\\(\\vec{u} = \\vec{0}\\)','\\(\\|\\vec{u}\\|=\\|\\vec{v}\\|\\)'],ans:1,exp:'\\(\\|\\vec{u}\\times\\vec{v}\\| = \\|\\vec{u}\\|\\|\\vec{v}\\|\\sin\\theta\\). This equals zero iff \\(\\sin\\theta=0\\) iff \\(\\theta=0\\) or \\(\\theta=\\pi\\) — meaning the vectors point in the same or opposite direction. That is exactly what parallel means. The parallelogram they span has zero area.'}
+   ],
+   fr:[
+     {q:'Prove that if \\(\\vec{u}\\cdot\\vec{v}=0\\) and both \\(\\vec{u},\\vec{v}\\neq\\vec{0}\\), then \\(\\{\\vec{u},\\vec{v}\\}\\) is linearly independent.',hint:'Suppose \\(c_1\\vec{u}+c_2\\vec{v}=\\vec{0}\\). Take the dot product of both sides with \\(\\vec{u}\\), then separately with \\(\\vec{v}\\). Use \\(\\vec{u}\\cdot\\vec{v}=0\\) to simplify.',model:`Suppose \\(c_1\\vec{u}+c_2\\vec{v}=\\vec{0}\\).
+
+Dot both sides with \\(\\vec{u}\\):
+\\(c_1(\\vec{u}\\cdot\\vec{u})+c_2(\\vec{v}\\cdot\\vec{u}) = \\vec{0}\\cdot\\vec{u} = 0\\)
+\\(c_1\\|\\vec{u}\\|^2 + c_2(0) = 0\\)
+Since \\(\\vec{u}\\neq\\vec{0}\\), \\(\\|\\vec{u}\\|^2>0\\), so \\(c_1=0\\).
+
+Dot both sides with \\(\\vec{v}\\):
+\\(c_1(\\vec{u}\\cdot\\vec{v})+c_2(\\vec{v}\\cdot\\vec{v}) = 0\\)
+\\(0 + c_2\\|\\vec{v}\\|^2 = 0\\)
+Since \\(\\vec{v}\\neq\\vec{0}\\), \\(c_2=0\\).
+
+Both \\(c_1=c_2=0\\) \\(\\Rightarrow\\) \\(\\{\\vec{u},\\vec{v}\\}\\) is linearly independent. \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['What is the geometric meaning of the dot product?','How do I find the angle between two vectors?','Explain projections with an example']
+  },
+
+  {id:'rref', name:'Linear systems + RREF', unit:'Unit 1', badge:'today',
+   intro:'A linear system is a collection of equations where every variable appears to the first power only (no x², no xy). Solving them is the core computational skill of the course.',
+   concepts:[
+     {title:'What is a linear system?',body:`A linear system of \\(m\\) equations in \\(n\\) unknowns looks like:
+\\[a_{11}x_1 + a_{12}x_2 + \\cdots + a_{1n}x_n = b_1\\]
+\\[a_{21}x_1 + a_{22}x_2 + \\cdots + a_{2n}x_n = b_2\\]
+\\[\\vdots\\]
+\\[a_{m1}x_1 + a_{m2}x_2 + \\cdots + a_{mn}x_n = b_m\\]
+
+We encode this as an augmented matrix \\([A|\\vec{b}]\\) — the coefficient matrix \\(A\\) on the left, the constants \\(\\vec{b}\\) on the right of a vertical bar:
+\\[\\left[\\begin{array}{cccc|c} a_{11}&a_{12}&\\cdots&a_{1n}&b_1\\ a_{21}&a_{22}&\\cdots&a_{2n}&b_2\\ \\vdots&&&&\\vdots\\ a_{m1}&a_{m2}&\\cdots&a_{mn}&b_m \\end{array}\\right]\\]
+The goal: find all \\((x_1,\\ldots,x_n)\\) satisfying ALL equations simultaneously.`},
+     {title:'The 3 legal row operations',body:`These three moves never change which \\(\\vec{x}\\) values satisfy the system:
+
+1. Swap: \\(R_i \\leftrightarrow R_j\\) — swap two rows entirely
+2. Scale: \\(cR_i\\) — multiply every entry of row \\(i\\) by a nonzero constant \\(c\\)
+3. Replace: \\(R_i \\leftarrow R_i + cR_j\\) — add \\(c\\) times row \\(j\\) to row \\(i\\), overwrite row \\(i\\)
+
+Why do these work? Swapping reorders equations (same system). Scaling multiplies an equation by a nonzero number (same solutions). Replacing adds a multiple of one equation to another (same solution set — like adding \\(0=0\\) in disguise).
+
+Goal: use these to reach RREF, which makes the solution readable.`},
+     {title:'The 4 rules for RREF',body:`A matrix is in Reduced Row Echelon Form (RREF) iff ALL FOUR rules hold simultaneously:
+
+1. All-zero rows are at the BOTTOM
+2. The first nonzero entry in each nonzero row is exactly 1 — called the PIVOT
+3. Each pivot is strictly to the RIGHT of the pivot in the row above it (staircase pattern)
+4. Each pivot is the ONLY nonzero entry in its ENTIRE column (not just below — above too!)
+
+Rules 1-3 give REF (Row Echelon Form). Adding rule 4 gives RREF.
+
+RREF is unique — no matter what row operations you use, you always get the same RREF for a given matrix. This is a theorem.
+
+Pivot columns: columns that contain a pivot.
+Free columns: columns with no pivot. Each free column creates a free variable.`},
+     {title:'Reading solutions from RREF',body:`After reaching RREF, three outcomes are possible:
+
+Case 1 — UNIQUE SOLUTION: every column of the coefficient part has a pivot. Read off the solution directly from the right side.
+
+Case 2 — INFINITELY MANY SOLUTIONS: some columns have no pivot (free variables exist). Set each free variable equal to a parameter \\(t, s, r,\\ldots\\) and express each pivot variable in terms of those parameters. Write the answer as:
+\\[\\vec{x} = \\vec{x}_p + t\\vec{v}_1 + s\\vec{v}_2 + \\cdots\\]
+where \\(\\vec{x}_p\\) is a particular solution.
+
+Case 3 — NO SOLUTION: you get a row of the form \\([0\\ 0\\ \\cdots\\ 0\\ |\\ k]\\) with \\(k\\neq 0\\). This says \\(0=k\\), which is impossible. The system is INCONSISTENT regardless of all other rows.`},
+     {title:'Rank, nullity, and dimensions',body:`For an \\(m\\times n\\) matrix \\(A\\):
+
+\\(\\text{rank}(A)\\) = number of pivot positions in RREF = \\(\\dim(\\text{Col}(A))\\)
+
+\\(\\text{nullity}(A)\\) = number of free variables = \\(n - \\text{rank}(A)\\) = \\(\\dim(\\text{Null}(A))\\)
+
+RANK-NULLITY THEOREM: \\(\\text{rank}(A) + \\text{nullity}(A) = n\\)
+
+This is one of the most useful formulas in the course. It says: pivot columns + free columns = total columns.
+
+Consistency condition: The system \\(A\\vec{x}=\\vec{b}\\) is consistent iff \\(\\text{rank}(A) = \\text{rank}([A|\\vec{b}])\\). Adding \\(\\vec{b}\\) as an extra column does not create a new pivot iff \\(\\vec{b}\\) is in the column space of \\(A\\).`}
+   ],
+   examples:[
+     {title:'Full RREF — unique solution',steps:[
+       {math:`\\[x_1 + 2x_2 - x_3 = 1\\]\\[2x_1+5x_2+x_3=7\\]\\[x_1+3x_2+3x_3=6\\]`,explain:'Three equations, three unknowns. We expect a unique solution if the system is consistent and full rank.'},
+       {math:`\\[\\left[\\begin{array}{ccc|c}1&2&-1&1\\2&5&1&7\\1&3&3&6\\end{array}\\right]\\]`,explain:'Write as an augmented matrix. The vertical bar separates coefficients (left) from constants (right).'},
+       {math:`R_2\\leftarrow R_2-2R_1,\\quad R_3\\leftarrow R_3-R_1\\[6pt]\\left[\\begin{array}{ccc|c}1&2&-1&1\\0&1&3&5\\0&1&4&5\\end{array}\\right]`,explain:'Eliminate below the first pivot (entry in position (1,1)). Subtract 2×Row1 from Row2, and Row1 from Row3.'},
+       {math:`R_3\\leftarrow R_3-R_2\\[6pt]\\left[\\begin{array}{ccc|c}1&2&-1&1\\0&1&3&5\\0&0&1&0\\end{array}\\right]`,explain:'Eliminate below the second pivot. Now we have REF — three pivots in a staircase.'},
+       {math:`R_2\\leftarrow R_2-3R_3,\\quad R_1\\leftarrow R_1+R_3\\[6pt]\\left[\\begin{array}{ccc|c}1&2&0&1\\0&1&0&5\\0&0&1&0\\end{array}\\right]`,explain:'Back-substitution phase: eliminate ABOVE the third pivot. Now each pivot column has only one nonzero.'},
+       {math:`R_1\\leftarrow R_1-2R_2\\[6pt]\\left[\\begin{array}{ccc|c}1&0&0&-9\\0&1&0&5\\0&0&1&0\\end{array}\\right]\\[8pt]\\therefore\\; x_1=-9,\\quad x_2=5,\\quad x_3=0`,explain:'RREF achieved. Read the unique solution directly from the right column. rank = 3 = n, so unique solution.'}
+     ]},
+     {title:'Free variables — infinitely many solutions',steps:[
+       {math:`\\text{RREF of augmented matrix:}\\[6pt]\\left[\\begin{array}{cccc|c}1&2&0&1&3\\0&0&1&2&1\\0&0&0&0&0\\end{array}\\right]`,explain:'This is already RREF. Identify which columns have pivots. Columns 1 and 3 have pivots. Columns 2 and 4 do not.'},
+       {math:`\\text{Pivot variables: }x_1,x_3\\quad\\text{(columns 1,3 have pivots)}\\text{Free variables: }x_2=s,\\; x_4=t\\quad\\text{(columns 2,4 have no pivot)}`,explain:'Set the free variables equal to arbitrary parameters. These can be any real numbers.'},
+       {math:`\\text{Row 2: }x_3+2t=1\\Rightarrow x_3=1-2t\\text{Row 1: }x_1+2s+t=3\\Rightarrow x_1=3-2s-t`,explain:'Back-substitute: express each pivot variable in terms of the free parameters.'},
+       {math:`\\vec{x} = \\begin{bmatrix}3\\0\\1\\0\\end{bmatrix} + s\\begin{bmatrix}-2\\1\\0\\0\\end{bmatrix} + t\\begin{bmatrix}-1\\0\\-2\\1\\end{bmatrix},\\quad s,t\\in\\mathbb{R}`,explain:'Write in vector form. The first vector is one particular solution. The other two vectors span the null space. Infinitely many solutions since s and t are free.'}
+     ]}
+   ],
+   mcq:[
+     {q:'Which of the following is in RREF?',opts:['\\(\\begin{bmatrix}1&2\\0&1\\end{bmatrix}\\) — has a 2 above the second pivot','\\(\\begin{bmatrix}1&0\\0&1\\end{bmatrix}\\) — both pivots are 1, only nonzero in their columns','\\(\\begin{bmatrix}2&0\\0&1\\end{bmatrix}\\) — leading entry is 2, not 1','\\(\\begin{bmatrix}0&0\\1&2\\end{bmatrix}\\) — zero row is on top, not bottom'],ans:1,exp:'Option B is the 2×2 identity — it satisfies all four RREF rules: no zero rows, both leading entries are 1 (pivots), pivots go left-to-right, and each pivot is the ONLY nonzero in its column. Option A fails rule 4 (the 2 above the second pivot must be eliminated). Option C fails rule 2 (leading entry must be 1). Option D fails rule 1 (zero row must be at the bottom).'},
+     {q:'The row \\([0\\;0\\;0\\;|\\;5]\\) appears in the RREF. What does this mean?',opts:['\\(x_3=5\\)','There is a free variable','The system is inconsistent — no solution exists','\\(\\text{rank}=1\\)'],ans:2,exp:'This row says \\(0x_1+0x_2+0x_3=5\\), i.e. \\(0=5\\). This is a CONTRADICTION — it is impossible for any values of \\(x_1,x_2,x_3\\) to satisfy this. The system is inconsistent and has NO solution, regardless of every other row.'},
+     {q:'A \\(3\\times 5\\) coefficient matrix \\(A\\) has \\(\\text{rank}(A)=2\\). How many free variables does \\(A\\vec{x}=\\vec{0}\\) have?',opts:['1','2','3','5'],ans:2,exp:'By rank-nullity: free variables \\(=\\) \\(n - \\text{rank} = 5 - 2 = 3\\). There are 5 columns total, 2 of which are pivot columns, leaving 3 non-pivot (free) columns. Each free column produces exactly one free variable.'},
+     {q:'A \\(4\\times 4\\) system has \\(\\text{rank}(A)=3\\) and \\(\\text{rank}([A|\\vec{b}])=3\\). It has...',opts:['No solution','A unique solution','Infinitely many solutions','Cannot determine'],ans:2,exp:'\\(\\text{rank}(A)=\\text{rank}([A|\\vec{b}])\\) \\(\\Rightarrow\\) the system is CONSISTENT (\\(\\vec{b}\\) does not create a new pivot). But rank \\(=3 < n=4\\), so there is 1 free variable \\(\\Rightarrow\\) infinitely many solutions. Unique solution would require rank \\(=4=n\\).'}
+   ],
+   fr:[
+     {q:'Let \\(A\\) be an \\(m\\times n\\) matrix with \\(n>m\\). Prove that the homogeneous system \\(A\\vec{x}=\\vec{0}\\) has a nontrivial solution (i.e., a solution other than \\(\\vec{x}=\\vec{0}\\)).',hint:'Count how many pivots \\(A\\) can possibly have. Then use rank-nullity to count free variables.',model:`Since \\(A\\) has \\(m\\) rows, the RREF of \\(A\\) has at most \\(m\\) pivot rows.
+Therefore \\(\\text{rank}(A) \\leq m\\).
+
+By rank-nullity: \\(\\text{nullity}(A) = n - \\text{rank}(A) \\geq n - m\\).
+
+Since \\(n > m\\), we have \\(n - m \\geq 1\\), so \\(\\text{nullity}(A) \\geq 1\\).
+
+This means \\(\\text{Null}(A)\\) has dimension at least 1, so it contains nonzero vectors.
+In particular, \\(A\\vec{x}=\\vec{0}\\) has a nontrivial solution. \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['Walk me through RREF step by step on a fresh matrix','What is the difference between REF and RREF?','How do I know when I have reached RREF?']
+  },
+
+  {id:'subspaces', name:'Subspaces + bases', unit:'Unit 2', badge:'today',
+   intro:'Subspaces are the special subsets of ℝⁿ that behave like vector spaces themselves — they are closed under the two operations. Bases are the most efficient way to describe a subspace.',
+   concepts:[
+     {title:'What is a subspace?',body:`A subset \\(S \\subseteq \\mathbb{R}^n\\) is a SUBSPACE of \\(\\mathbb{R}^n\\) iff it satisfies THREE conditions:
+
+(1) \\(\\vec{0} \\in S\\) — the zero vector must be in \\(S\\)
+(2) If \\(\\vec{u},\\vec{v}\\in S\\) then \\(\\vec{u}+\\vec{v}\\in S\\) — closed under addition
+(3) If \\(\\vec{v}\\in S\\) and \\(c\\in\\mathbb{R}\\) then \\(c\\vec{v}\\in S\\) — closed under scalar multiplication
+
+Equivalently (combining 2 and 3): if \\(\\vec{u},\\vec{v}\\in S\\) and \\(a,b\\in\\mathbb{R}\\) then \\(a\\vec{u}+b\\vec{v}\\in S\\).
+
+To PROVE a subset is a subspace: verify all three conditions explicitly.
+To DISPROVE: find ONE condition that fails. Always check (1) first — it is the quickest test.
+
+Geometric intuition: subspaces are always "flat" objects through the ORIGIN. In \\(\\mathbb{R}^3\\): just \\(\\{\\vec{0}\\}\\), any line through the origin, any plane through the origin, or all of \\(\\mathbb{R}^3\\). A plane that does NOT pass through the origin is NOT a subspace.`},
+     {title:'Key subspaces of a matrix',body:`Given an \\(m\\times n\\) matrix \\(A\\):
+
+COLUMN SPACE: \\(\\text{Col}(A) = \\{A\\vec{x} : \\vec{x}\\in\\mathbb{R}^n\\} \\subseteq \\mathbb{R}^m\\)
+This is the span of the columns of \\(A\\). It answers: which \\(\\vec{b}\\) make \\(A\\vec{x}=\\vec{b}\\) consistent?
+Basis: take the PIVOT COLUMNS of the original \\(A\\) (not RREF!).
+Dimension: \\(\\dim(\\text{Col}(A)) = \\text{rank}(A)\\)
+
+NULL SPACE: \\(\\text{Null}(A) = \\{\\vec{x}\\in\\mathbb{R}^n : A\\vec{x}=\\vec{0}\\} \\subseteq \\mathbb{R}^n\\)
+This is all solutions to the homogeneous system. It is always a subspace.
+Basis: parameterize the free variables of \\(A\\vec{x}=\\vec{0}\\).
+Dimension: \\(\\dim(\\text{Null}(A)) = \\text{nullity}(A) = n-\\text{rank}(A)\\)
+
+Rank-Nullity: \\(\\dim(\\text{Col}(A)) + \\dim(\\text{Null}(A)) = n\\)`},
+     {title:'Span and linear combinations',body:`A LINEAR COMBINATION of vectors \\(\\vec{v}_1,\\ldots,\\vec{v}_k\\) is any expression:
+\\[c_1\\vec{v}_1 + c_2\\vec{v}_2 + \\cdots + c_k\\vec{v}_k\\]
+where \\(c_1,\\ldots,c_k\\in\\mathbb{R}\\) are arbitrary scalars.
+
+The SPAN is the set of ALL linear combinations:
+\\[\\text{span}\\{\\vec{v}_1,\\ldots,\\vec{v}_k\\} = \\{c_1\\vec{v}_1+\\cdots+c_k\\vec{v}_k : c_1,\\ldots,c_k\\in\\mathbb{R}\\}\\]
+
+The span is always a subspace (it contains \\(\\vec{0}\\) and is closed by construction).
+
+To check if \\(\\vec{x}\\in\\text{span}\\{\\vec{v}_1,\\ldots,\\vec{v}_k\\}\\): set up the system \\([\\vec{v}_1|\\cdots|\\vec{v}_k|\\vec{x}]\\) and row reduce. If consistent, \\(\\vec{x}\\) is in the span. If not, it is not.`},
+     {title:'Linear independence',body:`A set \\(\\{\\vec{v}_1,\\ldots,\\vec{v}_k\\}\\) is LINEARLY INDEPENDENT iff the ONLY solution to:
+\\[c_1\\vec{v}_1 + c_2\\vec{v}_2 + \\cdots + c_k\\vec{v}_k = \\vec{0}\\]
+is \\(c_1=c_2=\\cdots=c_k=0\\) (the trivial solution).
+
+If a nontrivial solution exists (some \\(c_i\\neq 0\\)), the set is LINEARLY DEPENDENT. Dependence means at least one vector is a linear combination of the others — it is "redundant."
+
+Quick computational test: form the matrix \\([\\vec{v}_1|\\vec{v}_2|\\cdots|\\vec{v}_k]\\) and row reduce.
+• Every column is a pivot column \\(\\Rightarrow\\) INDEPENDENT
+• Any free variable exists \\(\\Rightarrow\\) DEPENDENT
+
+Important facts:
+• Any set containing \\(\\vec{0}\\) is automatically dependent (set \\(c_i=1\\) for \\(\\vec{v}_i=\\vec{0}\\), rest zero)
+• A single nonzero vector is always independent
+• Two vectors are dependent iff one is a scalar multiple of the other`},
+     {title:'Basis and dimension',body:`A BASIS for a subspace \\(S\\) is a set \\(\\mathcal{B}=\\{\\vec{v}_1,\\ldots,\\vec{v}_k\\}\\) such that:
+(1) \\(\\mathcal{B}\\) SPANS \\(S\\): every vector in \\(S\\) is a linear combination of \\(\\mathcal{B}\\)
+(2) \\(\\mathcal{B}\\) is LINEARLY INDEPENDENT: no vector is redundant
+
+Equivalently: \\(\\mathcal{B}\\) is a MINIMAL spanning set, or a MAXIMAL independent set.
+
+The DIMENSION \\(\\dim(S) = k\\) = number of vectors in any basis. This is well-defined — every basis for \\(S\\) has exactly the same number of vectors.
+
+How to find a basis for \\(S\\) defined by equations:
+1. Set up the system \\(A\\vec{x}=\\vec{0}\\)
+2. Row reduce \\(A\\)
+3. Set each free variable = a parameter
+4. Write the solution as \\(\\vec{x} = t_1\\vec{u}_1 + t_2\\vec{u}_2 + \\cdots\\)
+5. The vectors \\(\\{\\vec{u}_1,\\vec{u}_2,\\ldots\\}\\) form a basis. \\(\\dim(S)\\) = number of free variables.`}
+   ],
+   examples:[
+     {title:'Subspace test — both pass and fail',steps:[
+       {math:`S_1 = \\{[x_1,x_2,x_3]^T : x_1+3x_2-x_3=0\\}\\S_2 = \\{[x_1,x_2,x_3]^T : x_1=x_3+2\\}`,explain:'We test both sets. One is a subspace, one is not.'},
+       {math:`S_2\\text{ test: does }\\vec{0}\\in S_2?\\x_1=x_3+2\\Rightarrow 0=0+2=2\\quad\\text{FALSE}\\therefore S_2\\text{ is NOT a subspace.}`,explain:'Always check the zero vector first. S₂ fails immediately because [0,0,0] doesn\'t satisfy x₁=x₃+2. We don\'t need to check anything else.'},
+       {math:`S_1\\text{ check (1): }0+3(0)-0=0\\;\\checkmark\\S_1\\text{ check (2): Let }\\vec{u},\\vec{v}\\in S_1.\\(u_1+v_1)+3(u_2+v_2)-(u_3+v_3)\\=(u_1+3u_2-u_3)+(v_1+3v_2-v_3)=0+0=0\\;\\checkmark`,explain:'Conditions (1) and (2) for S₁. For (2), take two generic vectors satisfying the equation and verify their sum does too.'},
+       {math:`S_1\\text{ check (3): Let }\\vec{v}\\in S_1,\\;c\\in\\mathbb{R}.\\(cv_1)+3(cv_2)-(cv_3)=c(v_1+3v_2-v_3)=c\\cdot 0=0\\;\\checkmark\\therefore S_1\\text{ IS a subspace.}`,explain:'Condition (3) for S₁. Factor out c, then use the fact that v₁+3v₂-v₃=0. All three conditions hold.'}
+     ]},
+     {title:'Finding a basis from defining equations',steps:[
+       {math:`S = \\{[x_1,x_2,x_3]^T : x_1+3x_2-x_3=0\\}`,explain:'One linear equation in 3 unknowns. We expect dim(S) = 3-1 = 2.'},
+       {math:`\\text{Solve for the pivot variable: }x_1 = -3x_2+x_3\\text{Free variables: }x_2=s,\\quad x_3=t\\quad (s,t\\in\\mathbb{R})`,explain:'x₁ is the pivot variable (it has coefficient 1). x₂ and x₃ are free — they can be anything.'},
+       {math:`\\begin{bmatrix}x_1\\x_2\\x_3\\end{bmatrix} = \\begin{bmatrix}-3s+t\\s\\t\\end{bmatrix} = s\\begin{bmatrix}-3\\1\\0\\end{bmatrix}+t\\begin{bmatrix}1\\0\\1\\end{bmatrix}`,explain:'Write the solution as a linear combination. Each free parameter contributes one vector to the basis.'},
+       {math:`\\text{Basis for }S = \\left\\{\\begin{bmatrix}-3\\1\\0\\end{bmatrix},\\begin{bmatrix}1\\0\\1\\end{bmatrix}\\right\\}\\dim(S)=2\\qquad(\\text{one basis vector per free variable})`,explain:'These two vectors span S and are linearly independent (neither is a multiple of the other). Verify each satisfies x₁+3x₂-x₃=0.'}
+     ]}
+   ],
+   mcq:[
+     {q:'\\(S=\\{[x_1,x_2,x_3]^T : x_1=x_3+2\\}\\). Is \\(S\\) a subspace?',opts:['Yes — it is defined by a linear equation','No — \\(\\vec{0}\\notin S\\)','No — not closed under addition','No — not closed under scalar multiplication'],ans:1,exp:'Check condition (1): does \\([0,0,0]^T\\in S\\)? We need \\(0=0+2=2\\). This is FALSE. So \\(\\vec{0}\\notin S\\) and \\(S\\) is immediately NOT a subspace. We do not need to check (2) or (3). Note: the equation \\(x_1=x_3+2\\) is NOT homogeneous (it has a nonzero constant), which is a red flag that \\(\\vec{0}\\) might fail.'},
+     {q:'\\(S=\\{[x_1,x_2,x_3]^T : x_1=3x_2,\\; x_3=-x_2\\}\\). What is a basis for \\(S\\)?',opts:['\\(\\{[1,0,0]^T,[0,1,0]^T\\}\\)','\\(\\{[3,1,-1]^T\\}\\)','\\(\\{[3,1,0]^T,[0,0,-1]^T\\}\\)','\\(\\{[1,3,-1]^T\\}\\)'],ans:1,exp:'Both equations have \\(x_2\\) free. Express in terms of \\(x_2=t\\): \\(x_1=3t\\), \\(x_3=-t\\). So \\([x_1,x_2,x_3]^T = t[3,1,-1]^T\\). Basis \\(=\\{[3,1,-1]^T\\}\\) and \\(\\dim(S)=1\\). Verify: \\(x_1=3=3x_2\\) ✓ and \\(x_3=-1=-x_2\\) ✓.'},
+     {q:'\\(\\dim(\\text{Null}(A))=2\\) and \\(A\\) is \\(4\\times 6\\). What is \\(\\text{rank}(A)\\)?',opts:['2','4','6','Cannot determine'],ans:1,exp:'Rank-nullity: \\(\\text{rank}+\\text{nullity}=n\\) (number of columns). So \\(\\text{rank}+2=6\\Rightarrow\\text{rank}=4\\). Also check: rank \\(\\leq\\min(m,n)=\\min(4,6)=4\\). ✓'},
+     {q:'Which set is ALWAYS a subspace of \\(\\mathbb{R}^n\\)?',opts:['Any nonempty subset of \\(\\mathbb{R}^n\\)','The span of any collection of vectors in \\(\\mathbb{R}^n\\)','The set of all unit vectors in \\(\\mathbb{R}^n\\)','The set of all vectors with all positive entries'],ans:1,exp:'The span of any set of vectors is always a subspace: it contains \\(\\vec{0}\\) (take all scalars \\(=0\\)) and it is closed under addition and scalar multiplication by the definition of span. The other options all fail condition (1): unit vectors do not include \\(\\vec{0}\\) (\\(\\|\\vec{0}\\|=0\\neq 1\\)), and positive-entry vectors exclude \\(\\vec{0}\\) and are not closed under scaling by negatives.'}
+   ],
+   fr:[
+     {q:'Let \\(A\\) be an invertible \\(n\\times n\\) matrix and \\(\\mathcal{B}=\\{\\vec{v}_1,\\ldots,\\vec{v}_n\\}\\) be a basis for \\(\\mathbb{R}^n\\). Prove that \\(\\{A\\vec{v}_1,\\ldots,A\\vec{v}_n\\}\\) is also a basis for \\(\\mathbb{R}^n\\).',hint:'Use the definition: show the set is linearly independent. Since it then has \\(n\\) independent vectors in \\(\\mathbb{R}^n\\), it is automatically a basis.',model:`We show \\(\\{A\\vec{v}_1,\\ldots,A\\vec{v}_n\\}\\) is linearly independent.
+
+Suppose \\(c_1(A\\vec{v}_1)+\\cdots+c_n(A\\vec{v}_n)=\\vec{0}\\).
+By linearity of \\(A\\): \\(A(c_1\\vec{v}_1+\\cdots+c_n\\vec{v}_n)=\\vec{0}\\).
+Since \\(A\\) is invertible, multiply both sides by \\(A^{-1}\\):
+\\(c_1\\vec{v}_1+\\cdots+c_n\\vec{v}_n=\\vec{0}\\).
+Since \\(\\mathcal{B}\\) is a basis (linearly independent): \\(c_1=\\cdots=c_n=0\\).
+
+So \\(\\{A\\vec{v}_1,\\ldots,A\\vec{v}_n\\}\\) is linearly independent.
+Since we have \\(n\\) linearly independent vectors in \\(\\mathbb{R}^n\\), they form a basis. \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['What is the null space vs column space?','How do I prove a subset is NOT a subspace?','What does basis mean intuitively?']
+  },
+
+  {id:'mappings', name:'Linear mappings', unit:'Unit 2', badge:'thursday',
+   intro:'A linear mapping is a function between vector spaces that preserves the vector space structure — it respects addition and scaling. Every linear mapping is completely determined by a matrix.',
+   concepts:[
+     {title:'Definition of a linear mapping',body:`A function \\(L:\\mathbb{R}^n\\to\\mathbb{R}^m\\) is a LINEAR MAPPING (linear transformation) iff for all \\(\\vec{u},\\vec{v}\\in\\mathbb{R}^n\\) and \\(c\\in\\mathbb{R}\\):
+
+(1) \\(L(\\vec{u}+\\vec{v}) = L(\\vec{u})+L(\\vec{v})\\) — preserves addition
+(2) \\(L(c\\vec{u}) = cL(\\vec{u})\\) — preserves scalar multiplication
+
+These two combine into one condition: \\(L(a\\vec{u}+b\\vec{v}) = aL(\\vec{u})+bL(\\vec{v})\\) for all \\(a,b,\\vec{u},\\vec{v}\\).
+
+Immediate consequences:
+• \\(L(\\vec{0}) = \\vec{0}\\) always (set \\(c=0\\) in condition 2)
+• \\(L(-\\vec{v}) = -L(\\vec{v})\\) always
+• \\(L(c_1\\vec{v}_1+\\cdots+c_k\\vec{v}_k) = c_1L(\\vec{v}_1)+\\cdots+c_kL(\\vec{v}_k)\\)
+
+This last property is huge: to know \\(L\\) everywhere, you only need to know where it sends a BASIS. Then linearity does the rest.`},
+     {title:'The standard matrix [L]',body:`Every linear mapping \\(L:\\mathbb{R}^n\\to\\mathbb{R}^m\\) is represented by an \\(m\\times n\\) matrix \\([L]\\) called the STANDARD MATRIX.
+
+How to find \\([L]\\): Column \\(i\\) of \\([L]\\) is \\(L(\\vec{e}_i)\\) where \\(\\vec{e}_i\\) is the \\(i\\)-th standard basis vector (1 in position \\(i\\), 0 everywhere else).
+\\[[L] = \\begin{bmatrix}L(\\vec{e}_1) & L(\\vec{e}_2) & \\cdots & L(\\vec{e}_n)\\end{bmatrix}\\]
+
+Then \\(L(\\vec{x}) = [L]\\vec{x}\\) for EVERY \\(\\vec{x}\\in\\mathbb{R}^n\\).
+
+Why this works: any \\(\\vec{x} = x_1\\vec{e}_1+\\cdots+x_n\\vec{e}_n\\), so by linearity:
+\\(L(\\vec{x}) = x_1L(\\vec{e}_1)+\\cdots+x_nL(\\vec{e}_n) = [L]\\vec{x}\\)`},
+     {title:'Kernel and range',body:`KERNEL (null space of the mapping):
+\\[\\ker(L) = \\{\\vec{x}\\in\\mathbb{R}^n : L(\\vec{x})=\\vec{0}\\} = \\text{Null}([L])\\]
+This is the set of all inputs that \\(L\\) sends to \\(\\vec{0}\\). It is always a subspace of \\(\\mathbb{R}^n\\).
+To find it: row reduce \\([L]\\) and parameterize the null space.
+
+RANGE (image of the mapping):
+\\[\\text{Range}(L) = \\{L(\\vec{x}) : \\vec{x}\\in\\mathbb{R}^n\\} = \\text{Col}([L])\\]
+This is the set of all possible outputs. It is always a subspace of \\(\\mathbb{R}^m\\).
+Basis: take the pivot columns of the ORIGINAL \\([L]\\) (not RREF!).
+
+RANK-NULLITY for mappings:
+\\[\\dim(\\ker(L)) + \\dim(\\text{Range}(L)) = n\\]
+(\\(n\\) = dimension of the DOMAIN)`},
+     {title:'Injective and surjective',body:`INJECTIVE (one-to-one): \\(L\\) is injective iff different inputs give different outputs.
+\\[L(\\vec{u})=L(\\vec{v}) \\Rightarrow \\vec{u}=\\vec{v}\\]
+Equivalently: \\(\\ker(L)=\\{\\vec{0}\\}\\). Nothing "collides."
+Matrix condition: every column of \\([L]\\) has a pivot ↔ nullity \\(=0\\).
+For \\(L:\\mathbb{R}^n\\to\\mathbb{R}^m\\): injective requires \\(n\\leq m\\) (can't inject a bigger space into a smaller one).
+
+SURJECTIVE (onto): every possible output is actually achieved.
+\\[\\text{Range}(L) = \\mathbb{R}^m\\]
+Matrix condition: every ROW of \\([L]\\) has a pivot ↔ rank \\(=m\\).
+For \\(L:\\mathbb{R}^n\\to\\mathbb{R}^m\\): surjective requires \\(n\\geq m\\).
+
+BIJECTIVE: both injective AND surjective. Only possible when \\(n=m\\) (square). This is exactly when \\([L]\\) is invertible.`}
+   ],
+   examples:[
+     {title:'Finding [L], kernel, and range',steps:[
+       {math:`L(x_1,x_2,x_3) = (x_1+2x_2,\\; x_2+x_3,\\; x_1+2x_2)`,explain:'L maps ℝ³ to ℝ³. Note that outputs 1 and 3 are the same — this hints the mapping is not injective.'},
+       {math:`L(\\vec{e}_1)=L(1,0,0)=(1,0,1)\\L(\\vec{e}_2)=L(0,1,0)=(2,1,2)\\L(\\vec{e}_3)=L(0,0,1)=(0,1,0)`,explain:'Plug in each standard basis vector. These outputs become the columns of [L].'},
+       {math:`[L] = \\begin{bmatrix}1&2&0\\0&1&1\\1&2&0\\end{bmatrix}`,explain:'Assemble [L] from the outputs. Note rows 1 and 3 are identical — another sign of non-injectivity.'},
+       {math:`\\text{Row reduce }[L]:\\R_3\\leftarrow R_3-R_1:\\begin{bmatrix}1&2&0\\0&1&1\\0&0&0\\end{bmatrix}\\xrightarrow{R_1-2R_2}\\begin{bmatrix}1&0&-2\\0&1&1\\0&0&0\\end{bmatrix}`,explain:'RREF has pivots in columns 1 and 2. Column 3 is free — so x₃=t is free.'},
+       {math:`\\ker(L): x_3=t,\\;x_2=-t,\\;x_1=2t\\ker(L)=\\text{span}\\left\\{\\begin{bmatrix}2\\-1\\1\\end{bmatrix}\\right\\},\\quad\\dim(\\ker)=1`,explain:'ker(L) is 1-dimensional → L is NOT injective (nonzero inputs map to 0).'},
+       {math:`\\text{Range}(L)=\\text{span of pivot cols of }[L]=\\text{span}\\left\\{\\begin{bmatrix}1\\0\\1\\end{bmatrix},\\begin{bmatrix}2\\1\\2\\end{bmatrix}\\right\\}\\dim(\\text{Range})=2\\quad\\checkmark\\;(1+2=3=n)`,explain:'Range has dimension 2 ≠ 3 = m, so L is NOT surjective. Rank-nullity: 1+2=3 ✓'}
+     ]}
+   ],
+   mcq:[
+     {q:'\\(L:\\mathbb{R}^3\\to\\mathbb{R}^2\\) and \\([L]\\) has RREF with 2 pivots. What is true?',opts:['Injective, not surjective','Surjective, not injective','Both injective and surjective','Neither injective nor surjective'],ans:1,exp:'2 pivots in 3 columns \\(\\Rightarrow\\) 1 free variable \\(\\Rightarrow\\) \\(\\dim(\\ker)=1\\neq 0\\) \\(\\Rightarrow\\) NOT injective (nonzero vectors map to \\(\\vec{0}\\)). 2 pivots with 2 rows (codomain \\(\\mathbb{R}^2\\)) \\(\\Rightarrow\\) rank\\(=2=m\\) \\(\\Rightarrow\\) Range\\(=\\mathbb{R}^2\\) \\(\\Rightarrow\\) SURJECTIVE. By rank-nullity: \\(\\dim(\\ker)+\\dim(\\text{Range})=3\\): \\(1+2=3\\) ✓'},
+     {q:'\\(L(x_1,x_2)=(x_1+x_2,\\;x_1-x_2)\\). The standard matrix \\([L]\\) is...',opts:['\\(\\begin{bmatrix}1&1\\1&-1\\end{bmatrix}\\)','\\(\\begin{bmatrix}1&-1\\1&1\\end{bmatrix}\\)','\\(\\begin{bmatrix}2&0\\0&2\\end{bmatrix}\\)','\\(\\begin{bmatrix}1&0\\0&1\\end{bmatrix}\\)'],ans:0,exp:'\\(L(\\vec{e}_1)=L(1,0)=(1+0,1-0)=(1,1)\\) \\(\\Rightarrow\\) column 1 is \\([1,1]^T\\). \\(L(\\vec{e}_2)=L(0,1)=(0+1,0-1)=(1,-1)\\) \\(\\Rightarrow\\) column 2 is \\([1,-1]^T\\). Assemble: \\([L]=\\begin{bmatrix}1&1\\1&-1\\end{bmatrix}\\).'},
+     {q:'For \\(L:\\mathbb{R}^n\\to\\mathbb{R}^m\\), the rank-nullity theorem says \\(\\dim(\\ker)+\\dim(\\text{Range})=\\)?',opts:['\\(m\\)','\\(n\\)','\\(m+n\\)','\\(\\text{rank}([L])\\)'],ans:1,exp:'Always \\(=n\\), the dimension of the DOMAIN \\(\\mathbb{R}^n\\). NOT \\(m\\) (the codomain). The equation \\(\\text{rank}([L])+\\text{nullity}([L])=n\\) is exactly this.'},
+     {q:'\\(L\\) is injective if and only if...',opts:['\\(\\text{Range}(L)=\\mathbb{R}^m\\)','\\(\\ker(L)=\\{\\vec{0}\\}\\)','\\(\\det([L])\\neq 0\\)','\\(n\\leq m\\)'],ans:1,exp:'Injective \\(\\Leftrightarrow\\) \\(\\ker(L)=\\{\\vec{0}\\}\\) \\(\\Leftrightarrow\\) every column of \\([L]\\) has a pivot \\(\\Leftrightarrow\\) nullity\\(=0\\). Option A is surjectivity. Option C only applies when \\([L]\\) is square. Option D is a necessary but not sufficient condition.'}
+   ],
+   fr:[
+     {q:'Let \\(L:\\mathbb{R}^n\\to\\mathbb{R}^m\\) and \\(M:\\mathbb{R}^m\\to\\mathbb{R}^p\\). If \\(\\text{Range}(L)=\\mathbb{R}^m\\) and \\(\\text{Range}(M)=\\mathbb{R}^p\\), prove \\(\\text{Range}(M\\circ L)=\\mathbb{R}^p\\).',hint:'Take any \\(\\vec{y}\\in\\mathbb{R}^p\\). Since \\(M\\) is surjective, find a preimage \\(\\vec{w}\\). Since \\(L\\) is surjective, find a preimage of \\(\\vec{w}\\).',model:`Let \\(\\vec{y}\\in\\mathbb{R}^p\\) be arbitrary.
+Since \\(\\text{Range}(M)=\\mathbb{R}^p\\), \\(\\exists\\,\\vec{w}\\in\\mathbb{R}^m\\) with \\(M(\\vec{w})=\\vec{y}\\).
+Since \\(\\text{Range}(L)=\\mathbb{R}^m\\), \\(\\exists\\,\\vec{x}\\in\\mathbb{R}^n\\) with \\(L(\\vec{x})=\\vec{w}\\).
+Then \\((M\\circ L)(\\vec{x}) = M(L(\\vec{x})) = M(\\vec{w}) = \\vec{y}\\).
+Since \\(\\vec{y}\\) was arbitrary, \\(\\text{Range}(M\\circ L)=\\mathbb{R}^p\\). \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['What is the difference between injective and surjective?','How do I find the kernel step by step?','Explain rank-nullity with a concrete example']
+  },
+
+  {id:'invertibility', name:'Invertibility + elementary matrices', unit:'Unit 3', badge:'thursday',
+   intro:'An invertible matrix is one you can "undo." The connection between row operations and elementary matrices gives us a way to factor any invertible matrix into simple pieces.',
+   concepts:[
+     {title:'What does invertible mean?',body:`A square \\(n\\times n\\) matrix \\(A\\) is INVERTIBLE (also called nonsingular) if there exists a matrix \\(A^{-1}\\) such that:
+\\[AA^{-1} = I_n \\quad \\text{and} \\quad A^{-1}A = I_n\\]
+where \\(I_n\\) is the \\(n\\times n\\) identity matrix. \\(A^{-1}\\) is called the inverse of \\(A\\).
+
+The inverse is UNIQUE when it exists. If \\(AB=I\\) and \\(C A=I\\) then \\(B=C=A^{-1}\\).
+
+THE INVERTIBLE MATRIX THEOREM — all of the following are equivalent for square \\(A\\):
+• \\(A\\) is invertible
+• \\(\\det(A)\\neq 0\\)
+• \\(\\text{rank}(A)=n\\) (full rank)
+• \\(\\text{Null}(A)=\\{\\vec{0}\\}\\) (trivial null space)
+• The columns of \\(A\\) are linearly independent
+• The columns of \\(A\\) span \\(\\mathbb{R}^n\\)
+• \\(A\\vec{x}=\\vec{b}\\) has a unique solution for every \\(\\vec{b}\\)
+• RREF of \\(A\\) is \\(I_n\\)
+
+If ANY ONE of these holds, ALL of them hold. If any one fails, ALL fail.`},
+     {title:'Finding A⁻¹ by row reduction',body:`To find \\(A^{-1}\\): set up the augmented matrix \\([A\\ |\\ I_n]\\) and row reduce.
+
+If \\(A\\) is invertible, the left block will reach \\(I_n\\) and the right block becomes \\(A^{-1}\\):
+\\[[A\\ |\\ I_n] \\xrightarrow{\\text{row ops}} [I_n\\ |\\ A^{-1}]\\]
+
+Why this works: the same row operations that reduce \\(A\\) to \\(I\\) also build \\(A^{-1}\\) on the right. Algebraically: \\(E_k\\cdots E_1 A=I\\) implies \\(E_k\\cdots E_1=A^{-1}\\).
+
+If during row reduction the left block gets a zero row before becoming \\(I\\): \\(A\\) is NOT invertible. Stop.
+
+Key inverse rules:
+• \\((AB)^{-1} = B^{-1}A^{-1}\\) — ORDER REVERSES
+• \\((A^T)^{-1} = (A^{-1})^T\\)
+• \\((A^{-1})^{-1} = A\\)
+• \\(\\det(A^{-1}) = 1/\\det(A)\\)`},
+     {title:'Elementary matrices',body:`An ELEMENTARY MATRIX is the identity matrix \\(I\\) with exactly one elementary row operation applied.
+
+Three types:
+• \\(E_{ij}\\): identity with rows \\(i\\) and \\(j\\) swapped
+• \\(E_i(c)\\): identity with row \\(i\\) scaled by \\(c\\neq 0\\)
+• \\(E_{ij}(c)\\): identity with \\(c\\) times row \\(j\\) added to row \\(i\\)
+
+Key fact: applying a row operation to \\(A\\) is the same as LEFT-multiplying \\(A\\) by the corresponding elementary matrix. So doing the operation to \\(I\\) first gives you the elementary matrix, and then \\(E\\cdot A\\) applies it.
+
+Every elementary matrix is invertible:
+• \\(E_{ij}^{-1} = E_{ij}\\) (swap again)
+• \\(E_i(c)^{-1} = E_i(1/c)\\) (scale by \\(1/c\\))
+• \\(E_{ij}(c)^{-1} = E_{ij}(-c)\\) (subtract what you added)
+
+If \\(A\\) is invertible: \\(A = E_1^{-1}E_2^{-1}\\cdots E_k^{-1}\\) — a product of elementary matrices.`}
+   ],
+   examples:[
+     {title:'Finding A⁻¹ via row reduction',steps:[
+       {math:`A = \\begin{bmatrix}1&2\\3&7\\end{bmatrix}\\[8pt][A|I] = \\left[\\begin{array}{cc|cc}1&2&1&0\\3&7&0&1\\end{array}\\right]`,explain:'Set up: write A on the left, the 2×2 identity on the right, separated by a bar. Goal: make the left block become I.'},
+       {math:`R_2\\leftarrow R_2-3R_1:\\left[\\begin{array}{cc|cc}1&2&1&0\\0&1&-3&1\\end{array}\\right]`,explain:'Eliminate the 3 below the first pivot. Subtract 3×Row1 from Row2.'},
+       {math:`R_1\\leftarrow R_1-2R_2:\\left[\\begin{array}{cc|cc}1&0&7&-2\\0&1&-3&1\\end{array}\\right]`,explain:'Eliminate above the second pivot. Subtract 2×Row2 from Row1. Left block is now I.'},
+       {math:`A^{-1} = \\begin{bmatrix}7&-2\\-3&1\\end{bmatrix}\\[8pt]\\text{Verify: }\\begin{bmatrix}1&2\\3&7\\end{bmatrix}\\begin{bmatrix}7&-2\\-3&1\\end{bmatrix}=\\begin{bmatrix}7-6&-2+2\\21-21&-6+7\\end{bmatrix}=\\begin{bmatrix}1&0\\0&1\\end{bmatrix}\\checkmark`,explain:'Read A⁻¹ from the right block. Always verify by checking AA⁻¹=I.'}
+     ]}
+   ],
+   mcq:[
+     {q:'If \\(AB\\) is invertible, which must be true?',opts:['\\(A\\) is invertible but \\(B\\) may not be','Both \\(A\\) and \\(B\\) are invertible','\\(\\det(A)+\\det(B)\\neq 0\\)','\\(A=B^{-1}\\)'],ans:1,exp:'\\(\\det(AB)=\\det(A)\\det(B)\\neq 0\\) (since \\(AB\\) is invertible). A product of real numbers is nonzero iff BOTH factors are nonzero. So \\(\\det(A)\\neq 0\\) AND \\(\\det(B)\\neq 0\\), meaning both \\(A\\) and \\(B\\) are invertible. (This requires \\(A,B\\) to be square — if not square, the argument is more subtle.)'},
+     {q:'Which elementary matrix corresponds to \\(R_2\\leftarrow R_2+5R_1\\) on a \\(2\\times n\\) matrix?',opts:['\\(\\begin{bmatrix}1&0\\5&1\\end{bmatrix}\\)','\\(\\begin{bmatrix}1&5\\0&1\\end{bmatrix}\\)','\\(\\begin{bmatrix}1&0\\0&5\\end{bmatrix}\\)','\\(\\begin{bmatrix}5&0\\0&1\\end{bmatrix}\\)'],ans:0,exp:'Apply the operation to \\(I_2=\\begin{bmatrix}1&0\\0&1\\end{bmatrix}\\): Row 1 unchanged \\([1,0]\\). Row 2: \\([0,1]+5[1,0]=[5,1]\\). So the elementary matrix is \\(\\begin{bmatrix}1&0\\5&1\\end{bmatrix}\\). Check: \\(\\begin{bmatrix}1&0\\5&1\\end{bmatrix}A\\) does exactly \\(R_2\\leftarrow R_2+5R_1\\) to \\(A\\).'},
+     {q:'\\((A^{-1}B^T)^{-1} = ?\\)',opts:['\\(B^{-T}A\\)','\\((B^T)^{-1}A\\)','\\(AB^{-T}\\)','\\((B^T)^{-1}A^{-1}\\)'],ans:0,exp:'Use \\((XY)^{-1}=Y^{-1}X^{-1}\\) (order reverses!): \\((A^{-1}B^T)^{-1}=(B^T)^{-1}(A^{-1})^{-1}=(B^T)^{-1}A = B^{-T}A\\). The notation \\(B^{-T}\\) means \\((B^T)^{-1}=(B^{-1})^T\\).'},
+     {q:'\\(A+B\\) being invertible does NOT imply \\(A\\) is invertible. True or False?',opts:['TRUE — \\(A\\) need not be invertible','FALSE — \\(A\\) must be invertible','TRUE only if \\(B=0\\)','FALSE only if \\(\\det(A)=\\det(B)\\)'],ans:0,exp:'TRUE. Counterexample: \\(A=\\begin{bmatrix}1&0\\0&0\\end{bmatrix}\\), \\(B=\\begin{bmatrix}0&0\\0&1\\end{bmatrix}\\). Then \\(A+B=I\\) is invertible, but \\(\\det(A)=0\\) so \\(A\\) is NOT invertible. Invertibility of a sum tells you almost nothing about the individual matrices.'}
+   ],
+   fr:[
+     {q:'Suppose \\(A,C\\) are invertible \\(n\\times n\\) matrices with \\(A(2X+B)^{-1}=C\\). Solve for \\(X\\).',hint:'Work step by step: first isolate \\((2X+B)^{-1}\\), then invert both sides, then solve for \\(X\\). Keep track of the side on which you multiply.',model:`Starting from \\(A(2X+B)^{-1}=C\\):
+
+Left-multiply both sides by \\(A^{-1}\\):
+\\((2X+B)^{-1} = A^{-1}C\\)
+
+Invert both sides (both sides are invertible):
+\\(2X+B = (A^{-1}C)^{-1} = C^{-1}(A^{-1})^{-1} = C^{-1}A\\)
+
+Subtract \\(B\\) from both sides:
+\\(2X = C^{-1}A - B\\)
+
+Multiply both sides by \\(\\tfrac{1}{2}\\):
+\\(X = \\tfrac{1}{2}(C^{-1}A - B) = \\tfrac{1}{2}C^{-1}A - \\tfrac{1}{2}B\\)`}
+   ],
+   tutorChips:['How do I know if a matrix is invertible without computing det?','What are elementary matrices used for?','Walk me through inverting a 3×3 matrix']
+  },
+
+  {id:'determinants', name:'Determinants', unit:'Unit 3', badge:'thursday',
+   intro:'The determinant assigns a single number to every square matrix. It encodes whether the matrix is invertible, how it scales volumes, and (via the characteristic polynomial) what its eigenvalues are.',
+   concepts:[
+     {title:'What is the determinant?',body:`The determinant \\(\\det(A)\\) is defined for SQUARE matrices only. Intuitively:
+• \\(|\\det(A)|\\) is the factor by which \\(A\\) scales volumes
+• \\(\\det(A)>0\\): orientation is preserved (like a rotation)
+• \\(\\det(A)<0\\): orientation is reversed (like a reflection)
+• \\(\\det(A)=0\\): the matrix COLLAPSES space to a lower dimension — it is NOT invertible
+
+For \\(1\\times 1\\): \\(\\det[a] = a\\)
+
+For \\(2\\times 2\\):
+\\[\\det\\begin{bmatrix}a&b\\c&d\\end{bmatrix} = ad-bc\\]
+Memorize this. \\(ad\\) is the main diagonal product, \\(bc\\) is the anti-diagonal product.
+
+For \\(3\\times 3\\): use cofactor expansion (see below).`},
+     {title:'Cofactor expansion for 3×3',body:`To compute a \\(3\\times 3\\) determinant, expand along any row or column. Expanding along row 1:
+\\[\\det\\begin{bmatrix}a&b&c\\d&e&f\\g&h&i\\end{bmatrix} = a\\det\\begin{bmatrix}e&f\\h&i\\end{bmatrix} - b\\det\\begin{bmatrix}d&f\\g&i\\end{bmatrix} + c\\det\\begin{bmatrix}d&e\\g&h\\end{bmatrix}\\]
+
+The SIGNS follow a checkerboard pattern:
+\\[\\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\\end{bmatrix}\\]
+
+The \\((i,j)\\) COFACTOR is \\(C_{ij} = (-1)^{i+j} M_{ij}\\) where \\(M_{ij}\\) is the determinant of the \\((n-1)\\times(n-1)\\) matrix obtained by deleting row \\(i\\) and column \\(j\\).
+
+STRATEGY: always expand along the row or column with the MOST ZEROS. Fewer nonzero terms = less computation.`},
+     {title:'Key determinant properties',body:`These properties are essential for exam questions:
+
+• \\(\\det(AB) = \\det(A)\\det(B)\\) — det is multiplicative
+• \\(\\det(A^T) = \\det(A)\\) — transpose does not change det
+• \\(\\det(A^{-1}) = 1/\\det(A)\\) — follows from \\(\\det(AA^{-1})=\\det(I)=1\\)
+• \\(\\det(A^n) = \\det(A)^n\\) — by applying multiplicativity \\(n\\) times
+• \\(\\det(cA) = c^n\\det(A)\\) for \\(n\\times n\\) matrix — scaling ALL rows by \\(c\\) multiplies det by \\(c^n\\)
+
+Effect of row operations on det:
+• SWAP two rows: \\(\\det\\) changes sign (\\(\\to -\\det(A)\\))
+• SCALE row \\(i\\) by \\(c\\): \\(\\det\\) is multiplied by \\(c\\) (\\(\\to c\\cdot\\det(A)\\))
+• ADD a multiple of one row to another: \\(\\det\\) is UNCHANGED
+
+Triangular matrices: if \\(A\\) is upper or lower triangular (all entries above or below diagonal are 0), then \\(\\det(A) = \\) product of diagonal entries. This is a huge shortcut.`}
+   ],
+   examples:[
+     {title:'3×3 cofactor expansion',steps:[
+       {math:`A = \\begin{bmatrix}2&1&-1\\0&3&2\\-1&0&4\\end{bmatrix}`,explain:'We will expand along row 1. There are no zeros in row 1, but the structure is manageable.'},
+       {math:`\\det(A) = 2\\cdot\\det\\begin{bmatrix}3&2\\0&4\\end{bmatrix} - 1\\cdot\\det\\begin{bmatrix}0&2\\-1&4\\end{bmatrix} + (-1)\\cdot\\det\\begin{bmatrix}0&3\\-1&0\\end{bmatrix}`,explain:'Signs for row 1: +, −, +. Each entry times the determinant of its minor (obtained by deleting that entry\'s row and column).'},
+       {math:`\\det\\begin{bmatrix}3&2\\0&4\\end{bmatrix}=3(4)-2(0)=12\\det\\begin{bmatrix}0&2\\-1&4\\end{bmatrix}=0(4)-2(-1)=2\\det\\begin{bmatrix}0&3\\-1&0\\end{bmatrix}=0(0)-3(-1)=3`,explain:'Compute each 2×2 minor using ad−bc.'},
+       {math:`\\det(A) = 2(12)-1(2)+(-1)(3) = 24-2-3 = 19`,explain:'Combine. det = 19 ≠ 0, so A is invertible.'}
+     ]},
+     {title:'Using row ops to compute det efficiently',steps:[
+       {math:`B=\\begin{bmatrix}1&2&3\\4&5&6\\7&8&9\\end{bmatrix}`,explain:'Row ops that ADD multiples don\'t change the determinant. Let\'s use this to create zeros.'},
+       {math:`R_2\\leftarrow R_2-4R_1,\\;R_3\\leftarrow R_3-7R_1:\\begin{bmatrix}1&2&3\\0&-3&-6\\0&-6&-12\\end{bmatrix}\\det(B)\\text{ unchanged so far}`,explain:'Subtract multiples of Row1 from Rows 2 and 3. det is unchanged because "add multiple" ops don\'t affect det.'},
+       {math:`R_3\\leftarrow R_3-2R_2:\\begin{bmatrix}1&2&3\\0&-3&-6\\0&0&0\\end{bmatrix}`,explain:'A zero row appeared. det of upper triangular = product of diagonal = 1×(−3)×0 = 0.'},
+       {math:`\\det(B)=1\\cdot(-3)\\cdot 0=0\\therefore B\\text{ is NOT invertible}`,explain:'Zero on the diagonal of the triangular form → det = 0 → B is singular. The columns are linearly dependent (row 3 = row 1 + row 2 in the original).'}
+     ]}
+   ],
+   mcq:[
+     {q:'\\(\\det(A)=7\\), \\(\\det(B)=-1\\), both \\(3\\times 3\\). Compute \\(\\det(A^{-1}B^3B^TA^2)\\).',opts:['\\(7\\)','-7','49','1/7'],ans:0,exp:'Split using multiplicativity: \\(\\det(A^{-1})=\\frac{1}{7}\\). \\(\\det(B^3)=(-1)^3=-1\\). \\(\\det(B^T)=\\det(B)=-1\\). \\(\\det(A^2)=7^2=49\\). Multiply all: \\(\\frac{1}{7}\\cdot(-1)\\cdot(-1)\\cdot 49 = \\frac{49}{7}=7\\).'},
+     {q:'\\(A\\) is \\(3\\times 3\\) with \\(\\det(A)=4\\). Compute \\(\\det(2A)\\).',opts:['8','16','32','12'],ans:2,exp:'\\(\\det(cA)=c^n\\det(A)\\) for \\(n\\times n\\). Here \\(n=3\\): \\(\\det(2A)=2^3\\cdot 4=8\\cdot 4=32\\). Very common mistake: writing \\(2\\cdot 4=8\\). That would only be right if you scaled ONE row by 2, but \\(2A\\) scales ALL \\(n=3\\) rows by 2, multiplying det by \\(2^3=8\\).'},
+     {q:'You swap rows 1 and 3 of \\(A\\), then scale row 2 by 5. How does the determinant change?',opts:['\\(\\det\\to 5\\det(A)\\)','\\(\\det\\to -5\\det(A)\\)','\\(\\det\\to \\det(A)/5\\)','\\(\\det\\to -\\det(A)/5\\)'],ans:1,exp:'Step 1 (swap rows 1 and 3): \\(\\det\\to -\\det(A)\\). Step 2 (scale row 2 by 5): \\(\\det\\to 5\\cdot(-\\det(A))=-5\\det(A)\\). Apply each operation\'s effect in sequence.'},
+     {q:'\\(\\det(A)=0\\) implies \\(A\\) has...',opts:['All zero eigenvalues','At least one eigenvalue equal to 0','No eigenvalues','Eigenvalue sum equal to 0'],ans:1,exp:'\\(\\det(A)=0\\Leftrightarrow\\det(A-0\\cdot I)=0\\Leftrightarrow\\lambda=0\\) is an eigenvalue of \\(A\\). (The characteristic polynomial at \\(\\lambda=0\\) is \\(\\det(A-0I)=\\det(A)=0\\).) This does NOT mean ALL eigenvalues are zero — just that zero is one of them.'}
+   ],
+   fr:[
+     {q:'Prove that if \\(A^2=A\\) (\\(A\\) is called idempotent), then \\(\\det(A)\\in\\{0,1\\}\\).',hint:'Take the determinant of both sides of \\(A^2=A\\), using \\(\\det(A^2)=\\det(A)^2\\).',model:`Given \\(A^2=A\\). Take \\(\\det\\) of both sides:
+\\(\\det(A^2)=\\det(A)\\)
+\\(\\det(A)^2=\\det(A)\\) (since \\(\\det(A^2)=\\det(A)\\cdot\\det(A)\\))
+
+Let \\(d=\\det(A)\\). Then \\(d^2=d\\Rightarrow d^2-d=0\\Rightarrow d(d-1)=0\\).
+Therefore \\(d=0\\) or \\(d=1\\), i.e. \\(\\det(A)\\in\\{0,1\\}\\). \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['Walk me through a 3×3 cofactor expansion','What does det=0 mean geometrically?','How do row operations affect the determinant?']
+  },
+
+  {id:'orthogonality', name:'Orthogonality + projections', unit:'Unit 4', badge:'thursday',
+   intro:'Orthogonality is the generalization of "perpendicular" to any dimension. Orthogonal sets are automatically linearly independent, and projections let us decompose any vector into components.',
+   concepts:[
+     {title:'Orthogonal and orthonormal sets',body:`A set of vectors \\(\\{\\vec{v}_1,\\ldots,\\vec{v}_k\\}\\) is:
+ORTHOGONAL if \\(\\vec{v}_i\\cdot\\vec{v}_j=0\\) for all \\(i\\neq j\\) — every pair is perpendicular.
+ORTHONORMAL if additionally \\(\\|\\vec{v}_i\\|=1\\) for all \\(i\\) — all vectors have unit length.
+
+To convert orthogonal to orthonormal: divide each vector by its length (normalize).
+
+CRITICAL THEOREM: every orthogonal set of NONZERO vectors is automatically linearly independent.
+Proof sketch: dot the linear combination \\(c_1\\vec{v}_1+\\cdots+c_k\\vec{v}_k=\\vec{0}\\) with each \\(\\vec{v}_i\\) — the cross terms vanish, forcing \\(c_i=0\\).
+
+This means: to verify a set of \\(k\\) nonzero vectors is a basis for a \\(k\\)-dimensional space, just check they are mutually orthogonal. Linear independence is automatic.`},
+     {title:'Projecting onto a subspace',body:`If \\(S\\) has an ORTHOGONAL basis \\(\\{\\vec{u}_1,\\ldots,\\vec{u}_k\\}\\), the projection of any \\(\\vec{v}\\) onto \\(S\\) is:
+\\[\\text{proj}_S(\\vec{v}) = \\sum_{i=1}^k \\frac{\\vec{v}\\cdot\\vec{u}_i}{\\|\\vec{u}_i\\|^2}\\,\\vec{u}_i\\]
+If the basis is ORTHONORMAL (\\(\\|\\vec{u}_i\\|=1\\)): \\(\\text{proj}_S(\\vec{v}) = \\sum_{i=1}^k (\\vec{v}\\cdot\\vec{u}_i)\\,\\vec{u}_i\\)
+
+The PERPENDICULAR COMPONENT:
+\\[\\text{perp}_S(\\vec{v}) = \\vec{v} - \\text{proj}_S(\\vec{v})\\]
+This is orthogonal to EVERY vector in \\(S\\). Always verify: \\(\\text{perp}_S(\\vec{v})\\cdot\\vec{u}_i=0\\) for each basis vector.
+
+KEY: the formula ONLY works directly if the basis is orthogonal. If the basis is not orthogonal, you must run Gram-Schmidt first, or use the matrix formula \\(\\text{proj}_S(\\vec{v})=A(A^TA)^{-1}A^T\\vec{v}\\) where \\(A\\) has the basis vectors as columns.`},
+     {title:'Orthogonal complement',body:`The ORTHOGONAL COMPLEMENT of \\(S\\) is:
+\\[S^\\perp = \\{\\vec{x}\\in\\mathbb{R}^n : \\vec{x}\\cdot\\vec{s}=0\\text{ for all }\\vec{s}\\in S\\}\\]
+This is the set of all vectors perpendicular to everything in \\(S\\).
+
+\\(S^\\perp\\) is ALWAYS a subspace, regardless of whether \\(S\\) is.
+
+Key properties:
+• \\(\\dim(S)+\\dim(S^\\perp)=n\\)
+• \\((S^\\perp)^\\perp=S\\)
+• \\(S\\cap S^\\perp=\\{\\vec{0}\\}\\) — only \\(\\vec{0}\\) is orthogonal to itself
+• \\(\\text{Null}(A) = \\text{Row}(A)^\\perp\\) — the null space and row space are orthogonal complements in \\(\\mathbb{R}^n\\)`},
+     {title:'Gram-Schmidt process',body:`Given ANY linearly independent set \\(\\{\\vec{x}_1,\\ldots,\\vec{x}_k\\}\\), Gram-Schmidt produces an orthogonal basis \\(\\{\\vec{u}_1,\\ldots,\\vec{u}_k\\}\\) for the SAME span:
+
+\\[\\vec{u}_1 = \\vec{x}_1\\]
+\\[\\vec{u}_2 = \\vec{x}_2 - \\text{proj}_{\\vec{u}_1}(\\vec{x}_2)\\]
+\\[\\vec{u}_3 = \\vec{x}_3 - \\text{proj}_{\\vec{u}_1}(\\vec{x}_3) - \\text{proj}_{\\vec{u}_2}(\\vec{x}_3)\\]
+
+Each step: take the next vector and subtract off its projections onto ALL previously constructed orthogonal vectors. What remains is perpendicular to all of them.
+
+To make the result orthonormal: divide each \\(\\vec{u}_i\\) by its length.`}
+   ],
+   examples:[
+     {title:'Projecting onto a plane in ℝ³',steps:[
+       {math:`S=\\text{span}\\{\\vec{u}_1,\\vec{u}_2\\}\\text{ where }\\vec{u}_1=\\begin{bmatrix}1\\0\\1\\end{bmatrix},\\;\\vec{u}_2=\\begin{bmatrix}0\\1\\0\\end{bmatrix},\\;\\vec{v}=\\begin{bmatrix}2\\3\\4\\end{bmatrix}`,explain:'We want proj_S(v). First check that the basis is orthogonal.'},
+       {math:`\\vec{u}_1\\cdot\\vec{u}_2=1(0)+0(1)+1(0)=0\\;\\checkmark`,explain:'The basis IS orthogonal, so we can use the projection formula directly without Gram-Schmidt.'},
+       {math:`\\frac{\\vec{v}\\cdot\\vec{u}_1}{\\|\\vec{u}_1\\|^2}=\\frac{2(1)+3(0)+4(1)}{1+0+1}=\\frac{6}{2}=3\\[6pt]\\frac{\\vec{v}\\cdot\\vec{u}_2}{\\|\\vec{u}_2\\|^2}=\\frac{2(0)+3(1)+4(0)}{0+1+0}=\\frac{3}{1}=3`,explain:'Compute the projection coefficient for each basis vector separately.'},
+       {math:`\\text{proj}_S(\\vec{v})=3\\begin{bmatrix}1\\0\\1\\end{bmatrix}+3\\begin{bmatrix}0\\1\\0\\end{bmatrix}=\\begin{bmatrix}3\\3\\3\\end{bmatrix}`,explain:'Sum the individual projections.'},
+       {math:`\\text{perp}_S(\\vec{v})=\\begin{bmatrix}2\\3\\4\\end{bmatrix}-\\begin{bmatrix}3\\3\\3\\end{bmatrix}=\\begin{bmatrix}-1\\0\\1\\end{bmatrix}\\[6pt]\\begin{bmatrix}-1\\0\\1\\end{bmatrix}\\cdot\\begin{bmatrix}1\\0\\1\\end{bmatrix}=-1+0+1=0\\;\\checkmark\\begin{bmatrix}-1\\0\\1\\end{bmatrix}\\cdot\\begin{bmatrix}0\\1\\0\\end{bmatrix}=0\\;\\checkmark`,explain:'The perpendicular component is orthogonal to both basis vectors of S. ✓'}
+     ]}
+   ],
+   mcq:[
+     {q:'\\(\\{\\vec{v}_1,\\vec{v}_2,\\vec{v}_3\\}\\) is an orthogonal set with all \\(\\vec{v}_i\\neq\\vec{0}\\). It is...',opts:['Always linearly dependent','Always linearly independent','Independent only if \\(n=3\\)','Independent only if the vectors are orthonormal'],ans:1,exp:'Every orthogonal set of nonzero vectors is automatically linearly independent — you do NOT need to check independence separately. Proof: if \\(c_1\\vec{v}_1+c_2\\vec{v}_2+c_3\\vec{v}_3=\\vec{0}\\), dot both sides with \\(\\vec{v}_i\\). The cross terms vanish (\\(\\vec{v}_i\\cdot\\vec{v}_j=0\\) for \\(i\\neq j\\)) leaving \\(c_i\\|\\vec{v}_i\\|^2=0\\Rightarrow c_i=0\\) since \\(\\vec{v}_i\\neq\\vec{0}\\).'},
+     {q:'For \\(S\\subseteq\\mathbb{R}^n\\), what is \\(\\dim(S)+\\dim(S^\\perp)\\)?',opts:['\\(\\dim(S)\\)','\\(n\\)','\\(2\\dim(S)\\)','Cannot determine'],ans:1,exp:'\\(\\dim(S)+\\dim(S^\\perp)=n\\) always, for any subspace \\(S\\) of \\(\\mathbb{R}^n\\). The space \\(\\mathbb{R}^n\\) decomposes as \\(S\\oplus S^\\perp\\) — every vector splits uniquely into a part in \\(S\\) and a part in \\(S^\\perp\\).'},
+     {q:'\\(\\text{proj}_S(\\vec{v})=\\vec{v}\\) means...',opts:['\\(\\vec{v}=\\vec{0}\\)','\\(\\vec{v}\\in S\\)','\\(\\vec{v}\\perp S\\)','\\(\\vec{v}\\in S^\\perp\\)'],ans:1,exp:'\\(\\text{proj}_S(\\vec{v})=\\vec{v}\\) means the "shadow" of \\(\\vec{v}\\) onto \\(S\\) is \\(\\vec{v}\\) itself — it is already entirely in \\(S\\). Equivalently, \\(\\text{perp}_S(\\vec{v})=\\vec{v}-\\text{proj}_S(\\vec{v})=\\vec{0}\\), confirming \\(\\vec{v}\\in S\\).'},
+     {q:'\\((\\mathbb{R}^n)^\\perp = ?\\)',opts:['\\(\\mathbb{R}^n\\)','\\(\\{\\vec{0}\\}\\)','\\((\\mathbb{R}^n)^\\perp\\) is undefined','Cannot determine'],ans:1,exp:'The only vector orthogonal to EVERY vector in \\(\\mathbb{R}^n\\) is \\(\\vec{0}\\). Using \\(\\dim(S)+\\dim(S^\\perp)=n\\) with \\(S=\\mathbb{R}^n\\) (\\(\\dim=n\\)): \\(\\dim(S^\\perp)=n-n=0\\Rightarrow S^\\perp=\\{\\vec{0}\\}\\).'}
+   ],
+   fr:[
+     {q:'Prove that \\(S\\cap S^\\perp=\\{\\vec{0}\\}\\) for any subspace \\(S\\subseteq\\mathbb{R}^n\\).',hint:'Take any \\(\\vec{v}\\in S\\cap S^\\perp\\) and compute \\(\\vec{v}\\cdot\\vec{v}\\). Use BOTH the fact that \\(\\vec{v}\\in S\\) and \\(\\vec{v}\\in S^\\perp\\).',model:`Let \\(\\vec{v}\\in S\\cap S^\\perp\\).
+Since \\(\\vec{v}\\in S^\\perp\\), we have \\(\\vec{v}\\cdot\\vec{s}=0\\) for all \\(\\vec{s}\\in S\\).
+But \\(\\vec{v}\\in S\\), so \\(\\vec{v}\\) is a valid choice for \\(\\vec{s}\\).
+Therefore \\(\\vec{v}\\cdot\\vec{v}=0\\Rightarrow\\|\\vec{v}\\|^2=0\\Rightarrow\\vec{v}=\\vec{0}\\).
+
+So \\(S\\cap S^\\perp\\subseteq\\{\\vec{0}\\}\\).
+Since \\(\\vec{0}\\in S\\) and \\(\\vec{0}\\in S^\\perp\\) always (trivially), \\(\\{\\vec{0}\\}\\subseteq S\\cap S^\\perp\\).
+Therefore \\(S\\cap S^\\perp=\\{\\vec{0}\\}\\). \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['What does orthogonal complement mean geometrically?','Walk me through Gram-Schmidt step by step','How do I project onto a subspace with a non-orthogonal basis?']
+  },
+
+  {id:'cobasis', name:'Change of basis', unit:'Unit 4', badge:'thursday',
+   intro:'The same vector looks completely different when measured in different coordinate systems. Change of basis lets you translate between coordinate representations — and reveals why diagonalization works.',
+   concepts:[
+     {title:'What is a coordinate vector?',body:`Given a basis \\(\\mathcal{B}=\\{\\vec{v}_1,\\ldots,\\vec{v}_n\\}\\) for \\(\\mathbb{R}^n\\), every vector \\(\\vec{x}\\in\\mathbb{R}^n\\) can be written UNIQUELY as:
+\\[\\vec{x} = c_1\\vec{v}_1 + c_2\\vec{v}_2 + \\cdots + c_n\\vec{v}_n\\]
+The scalars \\(c_1,\\ldots,c_n\\) are the \\(\\mathcal{B}\\)-COORDINATES of \\(\\vec{x}\\).
+
+The COORDINATE VECTOR is:
+\\[[\\vec{x}]_\\mathcal{B} = \\begin{bmatrix}c_1\\c_2\\vdots\\c_n\\end{bmatrix}\\]
+
+HOW TO FIND \\([\\vec{x}]_\\mathcal{B}\\): solve the system \\(c_1\\vec{v}_1+\\cdots+c_n\\vec{v}_n=\\vec{x}\\) by row reducing the augmented matrix \\([\\vec{v}_1\\ |\\cdots|\\ \\vec{v}_n\\ |\\ \\vec{x}]\\). The rightmost column of the RREF gives \\([\\vec{x}]_\\mathcal{B}\\).
+
+The STANDARD basis \\(\\mathcal{E}=\\{\\vec{e}_1,\\ldots,\\vec{e}_n\\}\\) gives standard coordinates: \\([\\vec{x}]_\\mathcal{E}=\\vec{x}\\) (the usual representation).`},
+     {title:'Change of basis matrix',body:`To convert \\(\\mathcal{B}\\)-coordinates to \\(\\mathcal{C}\\)-coordinates, we need the CHANGE OF BASIS MATRIX \\({}_\\mathcal{C}P_\\mathcal{B}\\):
+\\[[\\vec{x}]_\\mathcal{C} = {}_\\mathcal{C}P_\\mathcal{B}\\cdot[\\vec{x}]_\\mathcal{B}\\]
+
+HOW TO FIND \\({}_\\mathcal{C}P_\\mathcal{B}\\):
+Form the augmented matrix with the \\(\\mathcal{C}\\)-basis vectors on the LEFT and the \\(\\mathcal{B}\\)-basis vectors on the RIGHT:
+\\[[C\\ |\\ B] \\xrightarrow{\\text{row reduce}} [I\\ |\\ {}_\\mathcal{C}P_\\mathcal{B}]\\]
+where \\(C=[\\vec{w}_1|\\cdots|\\vec{w}_n]\\) and \\(B=[\\vec{v}_1|\\cdots|\\vec{v}_n]\\).
+
+INVERSE: \\({}_\\mathcal{B}P_\\mathcal{C} = ({}_\\mathcal{C}P_\\mathcal{B})^{-1}\\). To go from \\(\\mathcal{C}\\) back to \\(\\mathcal{B}\\), just invert.
+
+SPECIAL CASE — to/from standard basis: the matrix with \\(\\mathcal{B}\\)-vectors as columns is exactly the change-of-basis matrix from \\(\\mathcal{B}\\) to standard. Its inverse converts standard to \\(\\mathcal{B}\\).`},
+     {title:'The B-matrix of a linear mapping',body:`If \\(L:\\mathbb{R}^n\\to\\mathbb{R}^n\\) and \\(\\mathcal{B}\\) is a basis with \\(P=[\\vec{v}_1|\\cdots|\\vec{v}_n]\\) (basis vectors as columns), then:
+\\[[L]_\\mathcal{B} = P^{-1}[L]P\\]
+This is the REPRESENTATION of \\(L\\) in \\(\\mathcal{B}\\)-coordinates.
+
+WHY: \\([L]_\\mathcal{B}\\) converts \\(\\mathcal{B}\\)-coords to \\(\\mathcal{B}\\)-coords:
+\\[[L(\\vec{x})]_\\mathcal{B} = [L]_\\mathcal{B}\\cdot[\\vec{x}]_\\mathcal{B}\\]
+
+HUGE INSIGHT — DIAGONALIZATION: If \\(\\mathcal{B}\\) is an EIGENBASIS of \\(L\\) (each \\(\\vec{v}_i\\) is an eigenvector with eigenvalue \\(\\lambda_i\\)), then:
+\\[[L]_\\mathcal{B} = \\begin{bmatrix}\\lambda_1&&\\&\\ddots&\\&&\\lambda_n\\end{bmatrix} = D\\]
+In the eigenbasis, \\(L\\) just scales each direction. This is exactly diagonalization: \\(A=PDP^{-1}\\).`}
+   ],
+   examples:[
+     {title:'Finding a coordinate vector',steps:[
+       {math:`\\mathcal{B}=\\left\\{\\begin{bmatrix}5\\3\\end{bmatrix},\\begin{bmatrix}0\\2\\end{bmatrix}\\right\\},\\quad\\vec{x}=\\begin{bmatrix}-5\\3\\end{bmatrix}`,explain:'We want to express x as c₁[5,3]ᵀ + c₂[0,2]ᵀ.'},
+       {math:`\\left[\\begin{array}{cc|c}5&0&-5\\3&2&3\\end{array}\\right]`,explain:'Set up the augmented matrix. Left columns are basis vectors, right column is x.'},
+       {math:`\\tfrac{1}{5}R_1:\\left[\\begin{array}{cc|c}1&0&-1\\3&2&3\\end{array}\\right]\\xrightarrow{R_2-3R_1}\\left[\\begin{array}{cc|c}1&0&-1\\0&2&6\\end{array}\\right]\\xrightarrow{\\tfrac{1}{2}R_2}\\left[\\begin{array}{cc|c}1&0&-1\\0&1&3\\end{array}\\right]`,explain:'Row reduce to RREF.'},
+       {math:`[\\vec{x}]_\\mathcal{B}=\\begin{bmatrix}-1\\3\\end{bmatrix}\\[8pt]\\text{Verify: }-1\\begin{bmatrix}5\\3\\end{bmatrix}+3\\begin{bmatrix}0\\2\\end{bmatrix}=\\begin{bmatrix}-5\\-3\\end{bmatrix}+\\begin{bmatrix}0\\6\\end{bmatrix}=\\begin{bmatrix}-5\\3\\end{bmatrix}\\checkmark`,explain:'The B-coordinates are [−1, 3]. Always verify by reconstructing the original vector.'}
+     ]}
+   ],
+   mcq:[
+     {q:'\\(\\mathcal{B}=\\{[1,0]^T,[1,1]^T\\}\\), \\(\\vec{x}=[3,2]^T\\). What is \\([\\vec{x}]_\\mathcal{B}\\)?',opts:['\\([3,2]^T\\)','\\([1,2]^T\\)','\\([2,1]^T\\)','\\([3,1]^T\\)'],ans:1,exp:'Solve \\(c_1[1,0]^T+c_2[1,1]^T=[3,2]^T\\): row reduce \\(\\left[\\begin{array}{cc|c}1&1&3\\0&1&2\\end{array}\\right]\\). From row 2: \\(c_2=2\\). Then \\(c_1+2=3\\Rightarrow c_1=1\\). So \\([\\vec{x}]_\\mathcal{B}=[1,2]^T\\). Verify: \\(1[1,0]^T+2[1,1]^T=[1,0]^T+[2,2]^T=[3,2]^T\\) ✓'},
+     {q:'\\({}_\\mathcal{C}P_\\mathcal{B}\\) converts...',opts:['\\(\\mathcal{C}\\)-coordinates to \\(\\mathcal{B}\\)-coordinates','\\(\\mathcal{B}\\)-coordinates to \\(\\mathcal{C}\\)-coordinates','Standard coordinates to \\(\\mathcal{B}\\)-coordinates','\\(\\mathcal{B}\\)-coordinates to standard coordinates'],ans:1,exp:'The notation \\({}_\\mathcal{C}P_\\mathcal{B}\\) reads "from \\(\\mathcal{B}\\) to \\(\\mathcal{C}\\)." So \\([\\vec{x}]_\\mathcal{C}={}_\\mathcal{C}P_\\mathcal{B}\\cdot[\\vec{x}]_\\mathcal{B}\\). Input: \\(\\mathcal{B}\\)-coordinates. Output: \\(\\mathcal{C}\\)-coordinates.'},
+     {q:'To find \\({}_\\mathcal{C}P_\\mathcal{B}\\), you row reduce which augmented matrix?',opts:['\\([B|C]\\)','\\([C|B]\\)','\\([B|I]\\)','\\([I|C]\\)'],ans:1,exp:'Row reduce \\([C|B]\\to[I|{}_\\mathcal{C}P_\\mathcal{B}]\\). You are expressing each \\(\\mathcal{B}\\)-basis vector in terms of the \\(\\mathcal{C}\\)-basis. The logic: if \\(C\\cdot{}_\\mathcal{C}P_\\mathcal{B}=B\\), then \\({}_\\mathcal{C}P_\\mathcal{B}=C^{-1}B\\), which is what row reduction gives you.'},
+     {q:'If \\(P\\) has \\(\\mathcal{B}\\)-basis vectors as columns, then \\([L]_\\mathcal{B}=?\\)',opts:['\\(P[L]P^{-1}\\)','\\(P^{-1}[L]P\\)','\\([L]P\\)','\\(P^{-1}[L]\\)'],ans:1,exp:'\\([L]_\\mathcal{B}=P^{-1}[L]P\\). This is the SIMILARITY TRANSFORMATION. It converts the standard-basis representation \\([L]\\) into the \\(\\mathcal{B}\\)-basis representation. When \\(\\mathcal{B}\\) is an eigenbasis, \\([L]_\\mathcal{B}\\) is diagonal — that IS diagonalization.'}
+   ],
+   fr:[
+     {q:'Let \\(\\mathcal{B}\\) and \\(\\mathcal{C}\\) be bases for \\(\\mathbb{R}^n\\). Prove \\({}_\\mathcal{B}P_\\mathcal{C}=({}_\\mathcal{C}P_\\mathcal{B})^{-1}\\).',hint:'Show that \\({}_\\mathcal{C}P_\\mathcal{B}\\cdot{}_\\mathcal{B}P_\\mathcal{C}=I\\) by tracking what happens to an arbitrary coordinate vector.',model:`Let \\(\\vec{x}\\in\\mathbb{R}^n\\) be arbitrary. Starting from \\([\\vec{x}]_\\mathcal{C}\\):
+
+\\({}_\\mathcal{B}P_\\mathcal{C}\\cdot[\\vec{x}]_\\mathcal{C}=[\\vec{x}]_\\mathcal{B}\\) (convert \\(\\mathcal{C}\\to\\mathcal{B}\\))
+\\({}_\\mathcal{C}P_\\mathcal{B}\\cdot[\\vec{x}]_\\mathcal{B}=[\\vec{x}]_\\mathcal{C}\\) (convert \\(\\mathcal{B}\\to\\mathcal{C}\\))
+
+Composing: \\({}_\\mathcal{C}P_\\mathcal{B}\\cdot({}_\\mathcal{B}P_\\mathcal{C}\\cdot[\\vec{x}]_\\mathcal{C})=[\\vec{x}]_\\mathcal{C}\\) for all \\([\\vec{x}]_\\mathcal{C}\\in\\mathbb{R}^n\\).
+Therefore \\(({}_\\mathcal{C}P_\\mathcal{B})({}_\\mathcal{B}P_\\mathcal{C})=I\\).
+Similarly \\(({}_\\mathcal{B}P_\\mathcal{C})({}_\\mathcal{C}P_\\mathcal{B})=I\\).
+So \\({}_\\mathcal{B}P_\\mathcal{C}=({}_\\mathcal{C}P_\\mathcal{B})^{-1}\\). \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['What does a coordinate vector mean intuitively?','How do I find the change of basis matrix?','Why does P⁻¹AP give the B-matrix of L?']
+  },
+
+  {id:'eigen', name:'Eigenvalues + eigenvectors', unit:'Unit 5', badge:'thursday',
+   intro:'Eigenvectors are the "preferred directions" of a linear transformation — the directions that only get stretched or compressed, never rotated. Finding them reveals the deep structure of any square matrix.',
+   concepts:[
+     {title:'What are eigenvalues and eigenvectors?',body:`Let \\(A\\) be an \\(n\\times n\\) matrix. A nonzero vector \\(\\vec{v}\\in\\mathbb{R}^n\\) is an EIGENVECTOR of \\(A\\) with EIGENVALUE \\(\\lambda\\in\\mathbb{R}\\) if:
+\\[A\\vec{v} = \\lambda\\vec{v},\\quad \\vec{v}\\neq\\vec{0}\\]
+When you multiply \\(A\\) by an eigenvector, you just scale it by \\(\\lambda\\). No rotation — just stretching or flipping.
+
+Why \\(\\vec{v}\\neq\\vec{0}\\)? Because \\(A\\vec{0}=\\vec{0}=\\lambda\\vec{0}\\) for ANY \\(\\lambda\\), making \\(\\vec{0}\\) a trivial solution that tells us nothing.
+
+Rewrite: \\(A\\vec{v}=\\lambda\\vec{v}\\Leftrightarrow (A-\\lambda I)\\vec{v}=\\vec{0}\\). This has a nonzero solution \\(\\vec{v}\\) iff:
+\\[\\det(A-\\lambda I)=0\\]
+This is the KEY EQUATION for finding eigenvalues.`},
+     {title:'Finding eigenvalues — characteristic polynomial',body:`The CHARACTERISTIC POLYNOMIAL of \\(A\\) is:
+\\[p(\\lambda) = \\det(A-\\lambda I)\\]
+This is a polynomial of degree \\(n\\) in \\(\\lambda\\). Its roots are the eigenvalues.
+
+For \\(2\\times 2\\): \\(\\det\\begin{bmatrix}a-\\lambda&b\\c&d-\\lambda\\end{bmatrix}=(a-\\lambda)(d-\\lambda)-bc=\\lambda^2-(a+d)\\lambda+(ad-bc)\\)
+\\(=\\lambda^2-\\text{tr}(A)\\lambda+\\det(A)\\)
+
+The eigenvalues satisfy:
+• Sum of eigenvalues \\(=\\text{tr}(A)\\) (trace = sum of diagonal entries)
+• Product of eigenvalues \\(=\\det(A)\\)
+
+ALGEBRAIC MULTIPLICITY of \\(\\lambda_0\\): the power of \\((\\lambda-\\lambda_0)\\) in the characteristic polynomial. Example: if \\(p(\\lambda)=(\\lambda-2)^3(\\lambda+1)\\), then \\(\\lambda=2\\) has algebraic multiplicity 3.`},
+     {title:'Finding eigenvectors — eigenspaces',body:`For each eigenvalue \\(\\lambda\\), the EIGENSPACE is:
+\\[E_\\lambda = \\text{Null}(A-\\lambda I) = \\{\\vec{v}\\in\\mathbb{R}^n : (A-\\lambda I)\\vec{v}=\\vec{0}\\}\\]
+This is always a subspace. Its nonzero elements are the eigenvectors for \\(\\lambda\\).
+
+HOW TO FIND: row reduce \\((A-\\lambda I)\\) and parameterize the null space. The basis vectors of \\(E_\\lambda\\) are a set of linearly independent eigenvectors for \\(\\lambda\\).
+
+GEOMETRIC MULTIPLICITY of \\(\\lambda\\): \\(\\dim(E_\\lambda)\\) = number of free variables in \\((A-\\lambda I)\\).
+
+FUNDAMENTAL INEQUALITY: \\(1\\leq\\text{geo mult}(\\lambda)\\leq\\text{alg mult}(\\lambda)\\) for every eigenvalue.
+
+KEY FACTS:
+• \\(A^k\\vec{v}=\\lambda^k\\vec{v}\\) — eigenvectors of \\(A\\) are eigenvectors of \\(A^k\\) (same vector!)
+• \\(A\\) and \\(A^T\\) have the same eigenvalues
+• Eigenvectors from DISTINCT eigenvalues are linearly independent`}
+   ],
+   examples:[
+     {title:'Complete eigenvalue/eigenvector computation — 2×2',steps:[
+       {math:`A=\\begin{bmatrix}3&1\\0&2\\end{bmatrix}`,explain:'Upper triangular matrix. Find all eigenvalues and eigenvectors.'},
+       {math:`\\det(A-\\lambda I)=\\det\\begin{bmatrix}3-\\lambda&1\\0&2-\\lambda\\end{bmatrix}=(3-\\lambda)(2-\\lambda)-0=(3-\\lambda)(2-\\lambda)=0`,explain:'For triangular matrices, det = product of diagonal entries. Set = 0.'},
+       {math:`\\lambda_1=3,\\quad\\lambda_2=2\\quad(\\text{alg mult both}=1)`,explain:'Two distinct eigenvalues, each with algebraic multiplicity 1.'},
+       {math:`\\lambda=3:\\quad A-3I=\\begin{bmatrix}0&1\\0&-1\\end{bmatrix}\\xrightarrow{\\text{RREF}}\\begin{bmatrix}0&1\\0&0\\end{bmatrix}\\x_2=0,\\;x_1\\text{ free}\\Rightarrow E_3=\\text{span}\\left\\{\\begin{bmatrix}1\\0\\end{bmatrix}\\right\\}`,explain:'Row reduce (A−3I). Column 1 is free → one free variable → geo mult = 1.'},
+       {math:`\\lambda=2:\\quad A-2I=\\begin{bmatrix}1&1\\0&0\\end{bmatrix}\\xrightarrow{\\text{RREF}}\\begin{bmatrix}1&1\\0&0\\end{bmatrix}\\x_1=-x_2,\\;x_2\\text{ free}\\Rightarrow E_2=\\text{span}\\left\\{\\begin{bmatrix}-1\\1\\end{bmatrix}\\right\\}`,explain:'Row reduce (A−2I). Column 2 is free → eigenvector [−1,1]ᵀ.'}
+     ]}
+   ],
+   mcq:[
+     {q:'Characteristic polynomial is \\((\\lambda-2)^2(\\lambda+1)\\). Eigenvalues and algebraic multiplicity of \\(\\lambda=2\\)?',opts:['\\(\\lambda=2\\) (alg mult 1), \\(\\lambda=-1\\) (alg mult 1)','\\(\\lambda=2\\) (alg mult 2), \\(\\lambda=-1\\) (alg mult 1)','\\(\\lambda=2\\) (alg mult 2), \\(\\lambda=1\\) (alg mult 1)','\\(\\lambda=4\\) (alg mult 2), \\(\\lambda=-1\\) (alg mult 1)'],ans:1,exp:'The roots of \\((\\lambda-2)^2(\\lambda+1)=0\\) are \\(\\lambda=2\\) (from \\((\\lambda-2)^2=0\\)) and \\(\\lambda=-1\\) (from \\(\\lambda+1=0\\)). The algebraic multiplicity of \\(\\lambda=2\\) is 2 (the factor \\((\\lambda-2)\\) appears squared). Note carefully: \\((\\lambda+1)=0\\Rightarrow\\lambda=-1\\), NOT \\(+1\\).'},
+     {q:'\\(\\vec{v}\\) is an eigenvector of \\(A\\) with eigenvalue \\(\\lambda=5\\). Compute \\(A^3\\vec{v}\\).',opts:['\\(5\\vec{v}\\)','\\(15\\vec{v}\\)','\\(125\\vec{v}\\)','Cannot determine without knowing \\(A\\)'],ans:2,exp:'\\(A^k\\vec{v}=\\lambda^k\\vec{v}\\) always. So \\(A^3\\vec{v}=5^3\\vec{v}=125\\vec{v}\\). Derivation: \\(A^2\\vec{v}=A(A\\vec{v})=A(5\\vec{v})=5(A\\vec{v})=5(5\\vec{v})=25\\vec{v}\\). Then \\(A^3\\vec{v}=A(25\\vec{v})=25(A\\vec{v})=25(5\\vec{v})=125\\vec{v}\\). The eigenvector \\(\\vec{v}\\) is unchanged.'},
+     {q:'Geometric multiplicity of \\(\\lambda\\) is always...',opts:['Equal to algebraic multiplicity','Greater than algebraic multiplicity','At most algebraic multiplicity','At least algebraic multiplicity'],ans:2,exp:'ALWAYS: \\(1\\leq\\text{geo mult}(\\lambda)\\leq\\text{alg mult}(\\lambda)\\). So geo mult is AT MOST alg mult (option C). Both inequalities are needed: geo \\(\\geq 1\\) since \\(\\lambda\\) IS an eigenvalue (eigenspace is nontrivial); geo \\(\\leq\\) alg is a theorem.'},
+     {q:'\\(\\text{tr}(A)\\) for a \\(3\\times 3\\) matrix with char poly \\((\\lambda-1)^2(\\lambda+4)\\) is...',opts:['6','5','-2','Cannot determine'],ans:2,exp:'The eigenvalues (with multiplicity) are \\(1,1,-4\\). The trace equals the SUM of eigenvalues (counting multiplicity): \\(1+1+(-4)=-2\\). Also \\(\\text{tr}(A)\\) = sum of diagonal entries = \\(-2\\).'}
+   ],
+   fr:[
+     {q:'Prove that eigenvectors corresponding to DISTINCT eigenvalues of \\(A\\) are linearly independent.',hint:'Induction on the number of eigenvectors. For the inductive step, apply \\(A\\) to the linear combination and then subtract \\(\\lambda_k\\) times the original equation.',model:`Proof by induction on \\(k\\) (number of eigenvectors).
+
+Base case \\(k=1\\): \\(\\{\\vec{v}_1\\}\\) is independent since \\(\\vec{v}_1\\neq\\vec{0}\\). ✓
+
+Inductive step: assume the result holds for any \\(k-1\\) eigenvectors with distinct eigenvalues.
+Let \\(A\\vec{v}_i=\\lambda_i\\vec{v}_i\\) with \\(\\lambda_1,\\ldots,\\lambda_k\\) all distinct.
+Suppose \\(c_1\\vec{v}_1+\\cdots+c_k\\vec{v}_k=\\vec{0}\\). \\(\\quad (*)\\)
+
+Apply \\(A\\) to \\((*)\\):
+\\(c_1\\lambda_1\\vec{v}_1+\\cdots+c_k\\lambda_k\\vec{v}_k=\\vec{0}\\). \\(\\quad (**)\\)
+
+Compute \\((**)-\\lambda_k(*)\\):
+\\(c_1(\\lambda_1-\\lambda_k)\\vec{v}_1+\\cdots+c_{k-1}(\\lambda_{k-1}-\\lambda_k)\\vec{v}_{k-1}=\\vec{0}\\).
+
+By induction, \\(\\{\\vec{v}_1,\\ldots,\\vec{v}_{k-1}\\}\\) are independent (distinct eigenvalues), so:
+\\(c_i(\\lambda_i-\\lambda_k)=0\\) for \\(i=1,\\ldots,k-1\\).
+Since eigenvalues are distinct, \\(\\lambda_i-\\lambda_k\\neq 0\\), so \\(c_i=0\\) for \\(i<k\\).
+
+Substituting back into \\((*)\\): \\(c_k\\vec{v}_k=\\vec{0}\\Rightarrow c_k=0\\).
+All coefficients are zero \\(\\Rightarrow\\) \\(\\{\\vec{v}_1,\\ldots,\\vec{v}_k\\}\\) is independent. \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['How do I factor the characteristic polynomial?','What is the difference between algebraic and geometric multiplicity?','Walk me through a full 3×3 eigenvalue problem']
+  },
+
+  {id:'diag', name:'Diagonalization', unit:'Unit 5', badge:'thursday',
+   intro:'Diagonalization rewrites a matrix as A = PDP⁻¹ where D is diagonal. In the eigenbasis, the transformation just scales — no mixing between directions. This makes computing powers trivial.',
+   concepts:[
+     {title:'What is diagonalization?',body:`A matrix \\(A\\) is DIAGONALIZABLE if there exist:
+• An invertible matrix \\(P\\) (columns are eigenvectors)
+• A diagonal matrix \\(D\\) (diagonal entries are eigenvalues)
+such that \\(A = PDP^{-1}\\), or equivalently \\(AP = PD\\).
+
+The equation \\(AP=PD\\) column by column says: \\(A\\vec{v}_i=\\lambda_i\\vec{v}_i\\) for each column \\(\\vec{v}_i\\) of \\(P\\). So \\(P\\) works iff its columns are linearly independent eigenvectors of \\(A\\).
+
+WHY IT IS USEFUL: \\(A^k = PD^kP^{-1}\\) and \\(D^k=\\text{diag}(\\lambda_1^k,\\ldots,\\lambda_n^k)\\) is trivial to compute. Computing \\(A^{1000}\\) requires just raising eigenvalues to the 1000th power.`},
+     {title:'When is A diagonalizable?',body:`A square \\(n\\times n\\) matrix \\(A\\) is diagonalizable if and only if:
+• \\(A\\) has \\(n\\) linearly independent eigenvectors
+• Equivalently: for EVERY eigenvalue \\(\\lambda\\), geometric multiplicity = algebraic multiplicity
+
+KEY SHORTCUT: if \\(A\\) has \\(n\\) DISTINCT eigenvalues, it is automatically diagonalizable. (Distinct eigenvalues \\(\\Rightarrow\\) independent eigenvectors.)
+
+If for ANY eigenvalue geo mult \\(<\\) alg mult: NOT diagonalizable. Full stop.
+
+Example of non-diagonalizable matrix: \\(\\begin{bmatrix}1&1\\0&1\\end{bmatrix}\\). Eigenvalue \\(\\lambda=1\\) with alg mult 2, but eigenspace \\(E_1=\\text{span}\\{[1,0]^T\\}\\) has dim \\(=1\\) (geo mult \\(=1<2\\)). Not enough eigenvectors.`},
+     {title:'How to diagonalize',body:`STEP 1: Find all eigenvalues. Solve \\(\\det(A-\\lambda I)=0\\). Factor the characteristic polynomial.
+
+STEP 2: For each eigenvalue \\(\\lambda_i\\), find a basis for \\(E_{\\lambda_i}=\\text{Null}(A-\\lambda_i I)\\). Row reduce \\((A-\\lambda_i I)\\) and parameterize.
+
+STEP 3: Check diagonalizability. For each \\(\\lambda_i\\): does \\(\\dim(E_{\\lambda_i})=\\text{alg mult}(\\lambda_i)\\)? If no for any \\(\\lambda_i\\): STOP, not diagonalizable.
+
+STEP 4: Build \\(P\\). Columns of \\(P\\) = eigenvectors, collected in any order.
+
+STEP 5: Build \\(D\\). Diagonal entries = eigenvalues in the SAME ORDER as columns of \\(P\\).
+
+STEP 6 (optional): Verify \\(AP=PD\\) by checking each column: \\(A\\vec{v}_i=\\lambda_i\\vec{v}_i\\). ✓`},
+     {title:'Similar matrices',body:`Two \\(n\\times n\\) matrices \\(A\\) and \\(B\\) are SIMILAR if \\(\\exists\\) invertible \\(P\\) such that \\(B=P^{-1}AP\\).
+
+Similar matrices represent the SAME linear transformation in different bases.
+
+Properties preserved by similarity (same for both \\(A\\) and \\(B\\)):
+• Same characteristic polynomial: \\(\\det(B-\\lambda I)=\\det(A-\\lambda I)\\)
+• Same eigenvalues (same char poly)
+• Same determinant: \\(\\det(B)=\\det(A)\\)
+• Same trace: \\(\\text{tr}(B)=\\text{tr}(A)\\)
+• Same rank
+
+Properties NOT necessarily preserved: eigenvectors, entries, column space, null space.
+
+Diagonalizable \\(\\Leftrightarrow\\) similar to a diagonal matrix.`}
+   ],
+   examples:[
+     {title:'Complete diagonalization — 2×2',steps:[
+       {math:`A=\\begin{bmatrix}4&1\\2&3\\end{bmatrix}`,explain:'Find eigenvalues, eigenvectors, then P and D.'},
+       {math:`\\det(A-\\lambda I)=(4-\\lambda)(3-\\lambda)-2=\\lambda^2-7\\lambda+10=(\\lambda-5)(\\lambda-2)=0\\lambda_1=5,\\quad\\lambda_2=2`,explain:'Two distinct eigenvalues → automatically diagonalizable.'},
+       {math:`\\lambda=5:\\;A-5I=\\begin{bmatrix}-1&1\\2&-2\\end{bmatrix}\\xrightarrow{\\text{RREF}}\\begin{bmatrix}1&-1\\0&0\\end{bmatrix}\\x_1=x_2\\text{ free}\\Rightarrow\\vec{v}_1=\\begin{bmatrix}1\\1\\end{bmatrix}`,explain:'Eigenvector for λ=5.'},
+       {math:`\\lambda=2:\\;A-2I=\\begin{bmatrix}2&1\\2&1\\end{bmatrix}\\xrightarrow{\\text{RREF}}\\begin{bmatrix}1&1/2\\0&0\\end{bmatrix}\\x_1=-\\tfrac{1}{2}x_2\\text{ free}\\Rightarrow\\vec{v}_2=\\begin{bmatrix}1\\-2\\end{bmatrix}`,explain:'Eigenvector for λ=2.'},
+       {math:`P=\\begin{bmatrix}1&1\\1&-2\\end{bmatrix},\\quad D=\\begin{bmatrix}5&0\\0&2\\end{bmatrix}\\[6pt]A=PDP^{-1}`,explain:'P has eigenvectors as columns in matching order with D. Column 1 of P ↔ diagonal entry 1 of D, etc.'},
+       {math:`A^{10}=PD^{10}P^{-1}=P\\begin{bmatrix}5^{10}&0\\0&2^{10}\\end{bmatrix}P^{-1}\\text{No need to multiply out }A\\text{ ten times!}`,explain:'The payoff: computing high powers is trivial. Just raise the diagonal entries to the power.'}
+     ]}
+   ],
+   mcq:[
+     {q:'\\(A\\) is \\(3\\times 3\\) with \\(\\lambda=1\\) (alg mult 2, geo mult 1) and \\(\\lambda=4\\) (alg mult 1). Is \\(A\\) diagonalizable?',opts:['Yes — it has real eigenvalues','No — geo mult \\(<\\) alg mult for \\(\\lambda=1\\)','No — repeated eigenvalues always prevent diagonalization','Cannot tell without the matrix'],ans:1,exp:'For \\(\\lambda=1\\): geo mult \\((1)<\\) alg mult \\((2)\\). We can only get ONE independent eigenvector for \\(\\lambda=1\\), but we need TWO (to match alg mult 2). Total independent eigenvectors: \\(1+1=2<3=n\\). NOT diagonalizable. Note: repeated eigenvalues do NOT automatically prevent diagonalization — it depends on whether geo = alg.'},
+     {q:'\\(A=PDP^{-1}\\). What is \\(A^5\\)?',opts:['\\(P^5D^5P^{-5}\\)','\\(PD^5P^{-1}\\)','\\(5PDP^{-1}\\)','\\(P^5DP^{-1}\\)'],ans:1,exp:'\\(A^2=(PDP^{-1})(PDP^{-1})=PD(P^{-1}P)DP^{-1}=PD^2P^{-1}\\). Each multiplication, the inner \\(P^{-1}P=I\\) collapses. So \\(A^k=PD^kP^{-1}\\). And \\(D^k\\) is trivial: \\(\\text{diag}(\\lambda_1^k,\\ldots,\\lambda_n^k)\\).'},
+     {q:'Similar matrices \\(A\\sim B\\) must share the same...',opts:['Eigenvectors','Entries','Characteristic polynomial','Column space'],ans:2,exp:'\\(B=P^{-1}AP\\Rightarrow\\det(B-\\lambda I)=\\det(P^{-1}AP-\\lambda I)=\\det(P^{-1}(A-\\lambda I)P)=\\det(P^{-1})\\det(A-\\lambda I)\\det(P)=\\det(A-\\lambda I)\\). Same char poly \\(\\Rightarrow\\) same eigenvalues, det, trace, rank. Eigenvectors and column space can differ.'},
+     {q:'\\(A\\) (\\(3\\times 3\\)) has 3 distinct eigenvalues. Its eigenvectors...',opts:['Form a basis for \\(\\mathbb{R}^3\\) \\(\\Rightarrow\\) \\(A\\) is diagonalizable','Are always orthogonal','Form a basis only if \\(A\\) is symmetric','May or may not be independent'],ans:0,exp:'Eigenvectors from distinct eigenvalues are automatically linearly independent (proven by induction). For a \\(3\\times 3\\) matrix with 3 distinct eigenvalues: 3 independent eigenvectors in \\(\\mathbb{R}^3\\) form a basis \\(\\Rightarrow\\) \\(A\\) is diagonalizable. Orthogonality is a separate condition (requires symmetry).'}
+   ],
+   fr:[
+     {q:'Prove that if \\(A\\) is diagonalizable, then \\(A^T\\) is also diagonalizable with the same eigenvalues.',hint:'Write \\(A=PDP^{-1}\\) and take the transpose of both sides. Identify the resulting similarity transformation.',model:`\\(A\\) is diagonalizable: \\(A=PDP^{-1}\\) for invertible \\(P\\) and diagonal \\(D\\).
+Take transpose of both sides:
+\\(A^T=(PDP^{-1})^T=(P^{-1})^TD^TP^T\\).
+
+Since \\(D\\) is diagonal, \\(D^T=D\\).
+Let \\(Q=(P^{-1})^T=(P^T)^{-1}\\), so \\(Q^{-1}=P^T\\).
+Then \\(A^T=QDQ^{-1}\\) — a valid diagonalization of \\(A^T\\).
+
+The diagonal entries of \\(D\\) are the eigenvalues of \\(A\\), and they appear in \\(A^T\\)'s diagonalization unchanged. So \\(A^T\\) is diagonalizable with the same eigenvalues. \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['Walk me through a full diagonalization','What does diagonalization mean geometrically?','When is a matrix NOT diagonalizable?']
+  },
+
+  {id:'proofs', name:'Proof templates', unit:'Exam Tools', badge:'thursday',
+   intro:'MATH 136 exam proofs follow about six repeating patterns. Once you recognize which template applies, the structure of the proof writes itself.',
+   concepts:[
+     {title:'Template 1 — Subspace proof',body:`WHEN: "Prove S is a subspace of ℝⁿ."
+
+STRUCTURE: Always state the three conditions explicitly, then verify each.
+
+"We verify the three subspace conditions.
+(1) Zero vector: [show \\(\\vec{0}\\in S\\) by substitution]
+(2) Closed under addition: let \\(\\vec{u},\\vec{v}\\in S\\). [show \\(\\vec{u}+\\vec{v}\\in S\\)]
+(3) Closed under scalar multiplication: let \\(\\vec{v}\\in S\\) and \\(c\\in\\mathbb{R}\\). [show \\(c\\vec{v}\\in S\\)]
+Therefore S is a subspace."
+
+TIPS:
+• For (2): take two GENERIC vectors satisfying S's definition and add them. Show the result also satisfies the definition.
+• For (3): take one generic vector and scale it. Factor out the c.
+• Write all three explicitly even if one is trivial.`},
+     {title:'Template 2 — Linear independence',body:`WHEN: "Prove \\(\\{\\vec{v}_1,\\ldots,\\vec{v}_k\\}\\) is linearly independent."
+
+STRUCTURE:
+"Suppose \\(c_1\\vec{v}_1+\\cdots+c_k\\vec{v}_k=\\vec{0}\\). We show \\(c_1=\\cdots=c_k=0\\)."
+[force each \\(c_i=0\\) using: dot products, invertibility, or row reduction]
+"Therefore \\(c_1=\\cdots=c_k=0\\) is the only solution, so the set is linearly independent."
+
+TECHNIQUES:
+• DOT PRODUCT: if the \\(\\vec{v}_i\\) are orthogonal, dot both sides with each \\(\\vec{v}_i\\) to isolate \\(c_i\\).
+• INVERTIBILITY: if \\(A\\) is invertible and \\(\\vec{v}_i=A\\vec{u}_i\\), multiply both sides by \\(A^{-1}\\) to reduce to known independence.
+• EIGENVALUE ARGUMENT: eigenvectors from distinct eigenvalues — apply \\(A\\) repeatedly.`},
+     {title:'Template 3 — Eigenvalue manipulation',body:`WHEN: "Prove X is an eigenvalue of some matrix / find Aᵏv."
+
+STRUCTURE:
+"Let \\(A\\vec{v}=\\lambda\\vec{v}\\) with \\(\\vec{v}\\neq\\vec{0}\\)."
+Apply \\(A\\) repeatedly, using linearity at each step.
+
+KEY CHAIN:
+\\(A^2\\vec{v}=A(A\\vec{v})=A(\\lambda\\vec{v})=\\lambda(A\\vec{v})=\\lambda^2\\vec{v}\\)
+\\(A^k\\vec{v}=\\lambda^k\\vec{v}\\) by induction.
+
+The EIGENVECTOR \\(\\vec{v}\\) never changes — only the eigenvalue changes. State this.`},
+     {title:'Template 4 — If and only if (iff)',body:`WHEN: "Prove P if and only if Q" / "P ⟺ Q."
+
+STRUCTURE: TWO separate proofs, labeled clearly.
+"(\\(\\Rightarrow\\)) Assume \\(P\\). [logic] Therefore \\(Q\\)."
+"(\\(\\Leftarrow\\)) Assume \\(Q\\). [logic] Therefore \\(P\\)."
+
+Without BOTH directions labeled and proven: maximum half marks.
+
+STRATEGY: use the invertibility chain — \\(\\det(A)\\neq 0\\Leftrightarrow\\) invertible \\(\\Leftrightarrow\\) Null\\(=\\{\\vec{0}\\}\\Leftrightarrow\\) full rank \\(\\Leftrightarrow\\) columns independent \\(\\Leftrightarrow\\ldots\\). These equivalences are free to use in either direction.`},
+     {title:'Template 5 — Set equality',body:`WHEN: "Prove A = B" for two sets/spaces.
+
+STRUCTURE: show containment both ways.
+"(\\(\\subseteq\\)) Let \\(x\\in A\\). [argument] So \\(x\\in B\\)."
+"(\\(\\supseteq\\)) Let \\(x\\in B\\). [argument] So \\(x\\in A\\)."
+"Therefore \\(A=B\\)."
+
+SHORTCUT: if you can show \\(A\\subseteq B\\) and \\(\\dim(A)=\\dim(B)\\) (and \\(B\\) is a subspace), then \\(A=B\\). Dimension equality can replace the second containment.`},
+     {title:'Template 6 — Using the invertibility chain',body:`The following are ALL equivalent for a square \\(n\\times n\\) matrix \\(A\\):
+
+\\(\\det(A)\\neq 0\\) \\(\\Leftrightarrow\\) \\(A\\) invertible \\(\\Leftrightarrow\\) \\(\\text{rank}(A)=n\\) \\(\\Leftrightarrow\\) \\(\\text{Null}(A)=\\{\\vec{0}\\}\\) \\(\\Leftrightarrow\\) columns of \\(A\\) are linearly independent \\(\\Leftrightarrow\\) columns span \\(\\mathbb{R}^n\\) \\(\\Leftrightarrow\\) \\(A\\vec{x}=\\vec{b}\\) has a unique solution for every \\(\\vec{b}\\) \\(\\Leftrightarrow\\) 0 is NOT an eigenvalue of \\(A\\)
+
+In a proof, you may freely move between these without extra justification — they are all the same thing. Use whichever form is most convenient for the next step.`}
+   ],
+   examples:[
+     {title:'Template 2 — using dot products',steps:[
+       {math:`\\text{Claim: if }\\vec{u}\\cdot\\vec{v}=0,\\;\\vec{u}\\neq\\vec{0},\\;\\vec{v}\\neq\\vec{0},\\text{ then }\\{\\vec{u},\\vec{v}\\}\\text{ is lin. indep.}`,explain:'We use orthogonality to force the linear combination coefficients to be zero.'},
+       {math:`\\text{Suppose }c_1\\vec{u}+c_2\\vec{v}=\\vec{0}.\\quad(*)`,explain:'Standard opening: assume a linear combination equals zero, then work toward showing all coefficients are zero.'},
+       {math:`\\text{Dot both sides of }(*)\\text{ with }\\vec{u}:\\c_1(\\vec{u}\\cdot\\vec{u})+c_2(\\vec{v}\\cdot\\vec{u})=0\\c_1\\|\\vec{u}\\|^2+c_2(0)=0\\c_1\\|\\vec{u}\\|^2=0`,explain:'The cross term c₂(v·u) vanishes because v·u = u·v = 0 (given). We are left with only c₁.'},
+       {math:`\\vec{u}\\neq\\vec{0}\\Rightarrow\\|\\vec{u}\\|^2>0\\Rightarrow c_1=0.`,explain:'Use the hypothesis u≠0 to conclude the squared length is positive, forcing c₁=0.'},
+       {math:`\\text{Dot }(*)\\text{ with }\\vec{v}:\\text{ similarly }c_2\\|\\vec{v}\\|^2=0\\Rightarrow c_2=0.\\c_1=c_2=0\\text{ is the only solution}\\Rightarrow\\{\\vec{u},\\vec{v}\\}\\text{ is lin. indep.}\\;\\blacksquare`,explain:'Repeat for c₂. Both are zero → linear independence proven.'}
+     ]}
+   ],
+   mcq:[
+     {q:'You are proving \\(S\\) is a subspace. Your first sentence should be...',opts:['Let \\(\\vec{x}\\in S\\) be arbitrary.','We verify the three subspace conditions.','Assume \\(S\\) is not a subspace for contradiction.','\\(S\\) is defined by linear equations, so it must be a subspace.'],ans:1,exp:'"We verify the three subspace conditions." This immediately signals correct structure to the grader. Without explicitly labeling all three conditions, you may lose marks even if each calculation is correct. Option D is wrong — not all sets defined by equations are subspaces (e.g. \\(x_1=x_3+2\\) fails).'},
+     {q:'To prove \\(P\\Leftrightarrow Q\\), you must show...',opts:['\\(P\\Rightarrow Q\\) only','\\(Q\\Rightarrow P\\) only','Both \\(P\\Rightarrow Q\\) and \\(Q\\Rightarrow P\\)','That \\(P\\) and \\(Q\\) have the same definition'],ans:2,exp:'An iff proof REQUIRES BOTH directions. Proving only \\(P\\Rightarrow Q\\) (or only \\(Q\\Rightarrow P\\)) earns at most half marks. Label each direction explicitly as \\((\\Rightarrow)\\) and \\((\\Leftarrow)\\).'},
+     {q:'To prove \\(A^k\\vec{v}=\\lambda^k\\vec{v}\\) given \\(A\\vec{v}=\\lambda\\vec{v}\\), which template?',opts:['Template 1 (subspace)','Template 3 (eigenvalue manipulation)','Template 4 (iff)','Template 2 (linear independence)'],ans:1,exp:'Template 3: start with "Let \\(A\\vec{v}=\\lambda\\vec{v}\\) with \\(\\vec{v}\\neq\\vec{0}\\)." Then apply \\(A\\) repeatedly: \\(A^2\\vec{v}=\\lambda^2\\vec{v}\\), \\(A^3\\vec{v}=\\lambda^3\\vec{v}\\), etc. The key insight is that the eigenvector \\(\\vec{v}\\) is unchanged throughout.'},
+     {q:'\\(A\\) is invertible. Which statement CANNOT be used equivalently?',opts:['\\(\\text{Null}(A)=\\{\\vec{0}\\}\\)','\\(\\det(A)\\neq 0\\)','\\(\\text{rank}(A)=n\\)','\\(A^T\\) is symmetric'],ans:3,exp:'Symmetry (\\(A=A^T\\)) has nothing to do with invertibility. \\(A\\) can be symmetric and invertible, symmetric and singular, non-symmetric and invertible, or non-symmetric and singular. The other three options (det≠0, Null trivial, full rank) are all equivalent to invertibility.'}
+   ],
+   fr:[
+     {q:'Prove: \\(\\text{Col}(A)=\\text{Col}(B)\\) does NOT necessarily imply \\(A=B\\). Provide a concrete counterexample and explain why it works.',hint:'Find two matrices with the same column space but different entries. A simple case: one matrix has redundant columns.',model:`We prove by counterexample.
+Let \\(A=\\begin{bmatrix}1&0\\0&1\\end{bmatrix}\\) and \\(B=\\begin{bmatrix}1&1\\0&1\\end{bmatrix}\\).
+
+\\(\\text{Col}(A)=\\text{span}\\{[1,0]^T,[0,1]^T\\}=\\mathbb{R}^2\\).
+\\(\\text{Col}(B)=\\text{span}\\{[1,0]^T,[1,1]^T\\}\\). Since \\([1,1]^T=[1,0]^T+[0,1]^T\\), the span of \\(B\\)'s columns is also \\(\\mathbb{R}^2\\).
+
+So \\(\\text{Col}(A)=\\text{Col}(B)=\\mathbb{R}^2\\), but \\(A\\neq B\\). \\(\\blacksquare\\)
+
+The column SPACE only records which outputs are achievable, not the specific matrix producing them. Many different matrices can have the same column space.`}
+   ],
+   tutorChips:['How do I start a subspace proof?','Walk me through an iff proof structure','What are the most common proof mistakes on exams?']
+  },
+
+  {id:'review', name:'Full exam review', unit:'Exam Tools', badge:'thursday',
+   intro:'Harder mixed questions at exam difficulty. Do these after finishing all other topics. Aim to complete in under 2 minutes per question.',
+   concepts:[
+     {title:'Exam strategy',body:`APPROACH:
+• Attempt EVERY question — partial marks exist on all proof and computation questions
+• For True/False: state why. One sentence of justification is usually enough.
+• For proofs: write the template opening first, then fill in the math. Structure = marks.
+• Show ALL row operations explicitly — the grader cannot give credit for invisible work
+• If truly stuck: write down the definition and set up the structure. Get partial credit.
+
+TIME MANAGEMENT for a 2.5 hour exam:
+• True/False: ~30 seconds each
+• Short computation: 3-5 minutes
+• Proof questions: 5-10 minutes each
+• Save 10 minutes at the end to review`},
+     {title:'Common mistakes to avoid',body:`1. RREF: forgetting to eliminate ABOVE pivots (confusing REF with RREF)
+2. Subspaces: forgetting to check the zero vector — check it FIRST
+3. Eigenvalues: sign error in \\((\\lambda+1)=0\\Rightarrow\\lambda=-1\\), NOT \\(+1\\)
+4. det(cA): writing \\(c\\cdot\\det(A)\\) instead of \\(c^n\\cdot\\det(A)\\)
+5. Proofs: proving only one direction of an iff
+6. Diagonalization: using RREF columns (wrong!) instead of original matrix columns for Range basis
+7. Rank-nullity: confusing \\(m\\) and \\(n\\) — it equals \\(n\\) (domain dimension), not \\(m\\)
+8. Change of basis: row reducing \\([B|C]\\) instead of \\([C|B]\\) (reversed!)`}
+   ],
+   examples:[],
+   mcq:[
+     {q:'\\(A\\) is \\(5\\times 3\\) with \\(\\text{rank}(A)=2\\). Then \\(\\dim(\\text{Null}(A))=?\\)',opts:['1','2','3','5'],ans:2,exp:'Rank-nullity: \\(\\text{rank}+\\text{nullity}=n\\) (number of COLUMNS). \\(2+\\text{nullity}=3\\Rightarrow\\text{nullity}=1\\). Careful: \\(n=3\\) (columns), not \\(m=5\\) (rows).'},
+     {q:'\\(L:\\mathbb{R}^4\\to\\mathbb{R}^3\\) has \\(\\dim(\\ker(L))=2\\). Is \\(L\\) surjective?',opts:['Yes','No','Cannot determine','Only if it is also injective'],ans:1,exp:'\\(\\dim(\\text{Range}(L))=4-2=2\\) by rank-nullity (domain dim \\(=4\\)). Codomain \\(\\mathbb{R}^3\\) has dimension 3. Since \\(\\dim(\\text{Range})=2\\neq 3=\\dim(\\mathbb{R}^3)\\), Range\\(\\neq\\mathbb{R}^3\\), so \\(L\\) is NOT surjective.'},
+     {q:'\\(A\\) is \\(3\\times 3\\) with char poly \\((\\lambda-1)^2(\\lambda+4)\\). What is \\(\\text{tr}(A)\\)?',opts:['6','5','-2','Cannot determine without the matrix'],ans:2,exp:'Eigenvalues with multiplicity: \\(1,1,-4\\). Trace \\(=\\) sum of eigenvalues \\(=1+1+(-4)=-2\\). Note: even without knowing the specific matrix, \\(\\text{tr}(A)\\) is determined by the characteristic polynomial.'},
+     {q:'\\(S\\subseteq\\mathbb{R}^5\\) with \\(\\dim(S)=3\\). Then \\(\\dim(S^\\perp)=?\\)',opts:['2','3','5','Cannot determine'],ans:0,exp:'\\(\\dim(S)+\\dim(S^\\perp)=n=5\\). So \\(\\dim(S^\\perp)=5-3=2\\).'},
+     {q:'\\(A\\sim B\\) (similar). Which must be equal?',opts:['The entries of \\(A\\) and \\(B\\)','The eigenvectors of \\(A\\) and \\(B\\)','The characteristic polynomials of \\(A\\) and \\(B\\)','The column spaces of \\(A\\) and \\(B\\)'],ans:2,exp:'\\(\\det(B-\\lambda I)=\\det(P^{-1}(A-\\lambda I)P)=\\det(A-\\lambda I)\\). Same characteristic polynomial. This implies: same eigenvalues, same det, same trace, same rank. Eigenvectors and column spaces can differ between similar matrices.'},
+     {q:'\\(\\text{proj}_S(\\vec{v})+\\text{perp}_S(\\vec{v})=?\\)',opts:['\\(\\vec{0}\\)','\\(2\\vec{v}\\)','\\(\\vec{v}\\)','\\(\\text{proj}_S(\\vec{v})\\)'],ans:2,exp:'By definition: \\(\\text{perp}_S(\\vec{v})=\\vec{v}-\\text{proj}_S(\\vec{v})\\). So their sum is \\(\\text{proj}_S(\\vec{v})+(\\vec{v}-\\text{proj}_S(\\vec{v}))=\\vec{v}\\). Any vector decomposes as \\(\\vec{v}=\\text{proj}_S(\\vec{v})+\\text{perp}_S(\\vec{v})\\).'},
+     {q:'\\(\\det(A)=3\\), \\(A\\) is \\(3\\times 3\\). Compute \\(\\det(2A^T(A^2)^{-1})\\).',opts:['2','\\(8/3\\)','8','\\(8/9\\)'],ans:1,exp:'\\(\\det(2A^T)=2^3\\det(A^T)=8\\cdot 3=24\\). \\(\\det((A^2)^{-1})=1/\\det(A^2)=1/9\\). Product: \\(24/9=8/3\\).'},
+     {q:'\\(A\\) (\\(n\\times n\\)) is diagonalizable with all eigenvalues \\(=0\\). Then \\(A=?\\)',opts:['\\(I_n\\)','The zero matrix \\(0\\)','A nonzero diagonal matrix','Cannot determine'],ans:1,exp:'\\(A=PDP^{-1}\\) where \\(D=\\text{diag}(0,\\ldots,0)=0\\) (zero matrix). So \\(A=P\\cdot 0\\cdot P^{-1}=0\\). The zero matrix is the ONLY diagonalizable matrix whose only eigenvalue is 0.'}
+   ],
+   fr:[
+     {q:'Prove: if \\(A^2=0\\) (the zero matrix), then every eigenvalue of \\(A\\) is 0.',hint:'Assume \\(\\lambda\\) is an eigenvalue with eigenvector \\(\\vec{v}\\). Apply \\(A\\) twice to \\(\\vec{v}\\), then use \\(A^2=0\\).',model:`Suppose \\(\\lambda\\) is an eigenvalue of \\(A\\) with eigenvector \\(\\vec{v}\\neq\\vec{0}\\).
+Then \\(A\\vec{v}=\\lambda\\vec{v}\\).
+Apply \\(A\\) again: \\(A^2\\vec{v}=A(\\lambda\\vec{v})=\\lambda(A\\vec{v})=\\lambda(\\lambda\\vec{v})=\\lambda^2\\vec{v}\\).
+But \\(A^2=0\\), so \\(A^2\\vec{v}=\\vec{0}\\).
+Therefore \\(\\lambda^2\\vec{v}=\\vec{0}\\).
+Since \\(\\vec{v}\\neq\\vec{0}\\): \\(\\lambda^2=0\\Rightarrow\\lambda=0\\). \\(\\blacksquare\\)`}
+   ],
+   tutorChips:['What are the most common exam mistakes?','Give me a hard True/False to practice','Quiz me on a random topic']
+  }
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let totalXP=0,totalCorrect=0,totalAnswered=0,streak=0;
+const visited={};
+const topicCorrect={};
+const topicAnswered={};
+const quizState={};
+const tutorHistory={};
+
+// ─── SMART TUTOR RESPONSES ───────────────────────────────────────────────────
+const TUTOR_KB = {
+  vectors:{
+    'dot product':['The dot product u·v = u₁v₁+...+uₙvₙ measures how much two vectors align. Geometrically, u·v = ‖u‖‖v‖cosθ. If u·v=0, the vectors are perpendicular (orthogonal).','Think of the dot product as a "projection meter." u·v tells you how much of u points in the direction of v, scaled by ‖v‖.'],
+    'angle':['Use cosθ = (u·v)/(‖u‖·‖v‖). Compute the dot product, divide by the product of lengths, then take arccos. Result is always between 0 and π.'],
+    'cross product':['u×v only works in ℝ³. Use the determinant formula with i,j,k. Key: u×v is perpendicular to both u and v, and ‖u×v‖ = ‖u‖‖v‖sinθ equals the area of the parallelogram they span.'],
+    'projection':['proj_v(u) = (u·v/‖v‖²)v. This is the "shadow" of u onto v. The perpendicular component is perp_v(u) = u - proj_v(u), which is orthogonal to v.'],
+    'orthogonal':['Two vectors are orthogonal iff their dot product is 0. An orthogonal set has every pair orthogonal. Orthonormal means additionally every vector has length 1.'],
+    'default':['For vectors in ℝⁿ: use the dot product for angles and projections, the cross product (ℝ³ only) for perpendicular directions and areas. What specifically are you stuck on?']
+  },
+  rref:{
+    'rref':['A matrix is in RREF when: (1) zero rows are at the bottom, (2) each leading entry is 1 (pivot), (3) each pivot is right of the one above, (4) each pivot is the ONLY nonzero in its column. All four must hold.','To reach RREF: use three operations — swap rows, scale a row (×nonzero), add a multiple of one row to another. These never change the solution set.'],
+    'free variable':['A free variable comes from a non-pivot column. Set it equal to a parameter t (or s, r...), then express all pivot variables in terms of t. Each free variable adds one dimension to the solution set.'],
+    'pivot':['A pivot is the first nonzero entry in a row after row reduction, made into a 1. Pivot columns have exactly one nonzero (the pivot itself). Non-pivot columns give free variables.'],
+    'rank':['rank(A) = number of pivots. For an m×n matrix: rank ≤ min(m,n). Rank-nullity: rank + nullity = n (number of columns). nullity = dim(Null(A)) = number of free variables.'],
+    'solution':['Three cases from RREF: (1) Every column has a pivot → unique solution. (2) Some non-pivot columns → infinitely many solutions (parameterize free variables). (3) A row [0 0...0 | k] with k≠0 → no solution (inconsistent).'],
+    'inconsistent':['A system is inconsistent if you get a row [0 0 ... 0 | k] with k≠0 in the augmented matrix. This says 0=k which is impossible. No amount of row operations changes this.'],
+    'default':['RREF is the foundation of everything. Write the augmented matrix, then eliminate below each pivot (forward phase), then eliminate above each pivot (backward phase). What step are you stuck on?']
+  },
+  subspaces:{
+    'subspace':['A subspace S of ℝⁿ needs three things: (1) 0⃗ ∈ S, (2) closed under addition, (3) closed under scalar mult. Check 0⃗ first — if it fails, stop. You only need ONE failure to disprove.','Geometrically, subspaces are flat objects through the origin: just {0⃗}, lines through the origin, planes through the origin, or all of ℝⁿ. A plane NOT through the origin is not a subspace.'],
+    'basis':['A basis is a set that (1) spans S and (2) is linearly independent. To find one from equations: solve for pivot variables, set free variables as parameters, write the solution as a sum — each parameter coefficient vector is a basis vector.'],
+    'dimension':['dim(S) = number of vectors in any basis for S. Equivalently: number of free variables when you parameterize S. The zero subspace has dimension 0.'],
+    'linear independence':['A set {v₁,...,vₖ} is linearly independent iff c₁v₁+...+cₖvₖ=0⃗ forces all cᵢ=0. Quick test: put them as columns, row reduce — all pivot columns = independent. Any free variable = dependent.'],
+    'span':['Span{v₁,...,vₖ} is ALL linear combinations c₁v₁+...+cₖvₖ as c₁,...,cₖ range over ℝ. It is always a subspace. To check if a vector x is in the span: solve the system [v₁|...|vₖ|x] and see if it is consistent.'],
+    'null space':['Null(A) = {x: Ax=0}. Always a subspace of ℝⁿ. Find it by row reducing A and parameterizing the free variables. dim(Null(A)) = nullity = n - rank.'],
+    'column space':['Col(A) = span of the columns of A. Always a subspace of ℝᵐ. A basis: take the pivot columns of A (the original A, not RREF). dim(Col(A)) = rank(A).'],
+    'default':['Subspaces must contain 0⃗ and be closed under both operations. Bases are the minimal spanning sets. What part are you working on — proving subspace, finding a basis, or something else?']
+  },
+  mappings:{
+    'standard matrix':['To find [L]: compute L(e₁), L(e₂), ..., L(eₙ) by plugging in each standard basis vector. These outputs become the columns of [L]. Then L(x) = [L]x for any x.'],
+    'kernel':['ker(L) = Null([L]). Row reduce [L], find free variables, parameterize. This is the set of inputs that L sends to 0⃗. dim(ker) = nullity of [L].'],
+    'injective':['L is injective (one-to-one) iff ker(L) = {0⃗} iff every column of [L] has a pivot iff nullity = 0. Injective means different inputs give different outputs — nothing gets "merged."'],
+    'surjective':['L is surjective (onto) iff Range(L) = ℝᵐ iff every row of [L] RREF has a pivot iff rank([L]) = m. Surjective means every possible output is actually achieved.'],
+    'rank nullity':['For L: ℝⁿ → ℝᵐ: dim(ker(L)) + dim(Range(L)) = n always. So if you know the kernel dimension, subtract from n to get the range dimension. n is the domain dimension, not the codomain.'],
+    'range':['Range(L) = Col([L]) = span of the columns of [L]. A basis: take the pivot columns of [L] (original, not RREF). dim(Range) = rank([L]).'],
+    'default':['Linear mappings are completely determined by their standard matrix [L]. The three key objects are: [L] itself, ker(L) (what maps to 0), and Range(L) (what gets hit). What are you working on?']
+  },
+  invertibility:{
+    'invertible':['A is invertible iff ANY ONE of these: det(A)≠0, Null(A)={0⃗}, rank(A)=n, columns are linearly independent, Ax=b has a unique solution for every b, RREF of A is I. These are all equivalent.'],
+    'inverse':['To find A⁻¹: row reduce [A | I]. If the left block becomes I, the right block is A⁻¹. If left block cannot reach I, then A is not invertible. Always verify: AA⁻¹ = I.'],
+    'elementary matrix':['Each row operation has an elementary matrix E: just apply that operation to the identity matrix I. Then doing the operation on A = left-multiplying by E. So E₁E₂...EₖA = I means A = E₁⁻¹E₂⁻¹...Eₖ⁻¹.'],
+    'default':['Invertibility is the matrix version of "undo." The key equivalences are: det≠0 ↔ invertible ↔ full rank ↔ trivial null space. What aspect are you working on?']
+  },
+  determinants:{
+    'compute':['2×2: det[a b; c d] = ad-bc. For 3×3: cofactor expand along any row or column — pick the one with the most zeros. Signs follow the checkerboard: + - + / - + - / + - +.','Tip: for triangular matrices (upper or lower), det = product of diagonal entries. This is much faster than full expansion.'],
+    'properties':['Key properties: det(AB)=det(A)det(B), det(Aᵀ)=det(A), det(A⁻¹)=1/det(A), det(Aⁿ)=det(A)ⁿ, det(cA)=cⁿdet(A). Row ops: swap→sign flip, scale row by c→det×c, add multiple of row→det unchanged.'],
+    'cofactor':['Cofactor expansion: pick any row i. det(A) = Σⱼ aᵢⱼ Cᵢⱼ where Cᵢⱼ = (-1)^(i+j) × det(minor). The minor is the (n-1)×(n-1) matrix you get by deleting row i and column j.'],
+    'invertible':['det(A)≠0 ↔ A is invertible. det(A)=0 ↔ A is singular (not invertible) ↔ columns are linearly dependent ↔ 0 is an eigenvalue.'],
+    'geometric':['|det(A)| is the volume scaling factor. For 2×2 it is the area of the parallelogram spanned by the columns. det>0 means orientation preserved, det<0 means orientation flipped.'],
+    'default':['Determinants encode invertibility and volume scaling. For computation: use cofactor expansion (pick the row/col with most zeros) or use row operations. What do you need help with?']
+  },
+  orthogonality:{
+    'orthogonal':['Vectors u,v are orthogonal iff u·v=0. A set is orthogonal iff every pair is orthogonal. Orthonormal means additionally all vectors have length 1. Every orthogonal set of nonzero vectors is linearly independent.'],
+    'projection':['proj_S(v) = Σᵢ (v·uᵢ/‖uᵢ‖²)uᵢ where {u₁,...,uₖ} is an ORTHOGONAL basis for S. The perpendicular is perp_S(v) = v - proj_S(v). Check: perp_S(v) should be orthogonal to every basis vector.'],
+    'complement':['S⊥ = {x: x·s=0 for all s∈S}. Always a subspace. dim(S)+dim(S⊥)=n. (S⊥)⊥=S. S∩S⊥={0⃗}. Key identity: Null(A) = Row(A)⊥.'],
+    'gram schmidt':['Gram-Schmidt converts {x₁,...,xₖ} to orthogonal {u₁,...,uₖ} spanning the same space. Set u₁=x₁. Then u₂=x₂-proj_{u₁}(x₂). Then u₃=x₃-proj_{u₁}(x₃)-proj_{u₂}(x₃). And so on.'],
+    'default':['Orthogonality means perpendicular (dot product = 0). Projections decompose any vector into a part in S and a part orthogonal to S. What are you working on?']
+  },
+  cobasis:{
+    'coordinate':['If B={v₁,...,vₙ}, then [x]_B = [c₁,...,cₙ] where x=c₁v₁+...+cₙvₙ. To find it: row reduce [v₁|...|vₙ|x] → the right column gives the B-coordinates. Always verify!'],
+    'change of basis':['ₐPᵦ converts B-coords to C-coords: [x]_C = ₐPᵦ · [x]_B. To find it: row reduce [C|B] → [I|ₐPᵦ]. The inverse ᵦPₐ = (ₐPᵦ)⁻¹ converts in the other direction.'],
+    'b-matrix':['[L]_B = P⁻¹[L]P where P has B-basis vectors as columns. This is the B-coordinate representation of L. If B is an eigenbasis, [L]_B is diagonal — that is exactly diagonalization!'],
+    'default':['Different bases give different coordinates for the same vector. The change of basis matrix is just a translation dictionary between two coordinate systems. What are you working on?']
+  },
+  eigen:{
+    'eigenvalue':['Find eigenvalues: solve det(A-λI)=0. This gives the characteristic polynomial. Factor it — each root is an eigenvalue. The power of each factor is the algebraic multiplicity.'],
+    'eigenvector':['For each eigenvalue λ: row reduce (A-λI). The null space of (A-λI) is the eigenspace Eλ. Its basis vectors are the eigenvectors. The dimension of Eλ is the geometric multiplicity.'],
+    'characteristic polynomial':['det(A-λI) is a degree-n polynomial in λ. For 2×2: (a-λ)(d-λ)-bc. For 3×3: expand by cofactors. The roots are eigenvalues. Trace(A) = sum of eigenvalues, det(A) = product of eigenvalues.'],
+    'multiplicity':['Algebraic multiplicity = power of (λ-r) in the characteristic polynomial. Geometric multiplicity = dim(Eλ). Always: 1 ≤ geo ≤ alg. If geo < alg for any eigenvalue, A is not diagonalizable.'],
+    'power':['If Av=λv then Aᵏv=λᵏv. Proof: A²v=A(Av)=A(λv)=λ(Av)=λ²v. Repeat. The eigenvector v is unchanged — only the eigenvalue gets raised to the power k.'],
+    'default':['Eigenvalues: solve det(A-λI)=0. Eigenvectors: for each λ, find Null(A-λI). The geometric multiplicity is the dimension of each eigenspace. What specifically are you stuck on?']
+  },
+  diag:{
+    'diagonalizable':['A is diagonalizable iff it has n linearly independent eigenvectors iff geo mult = alg mult for EVERY eigenvalue. Shortcut: n distinct eigenvalues → always diagonalizable.'],
+    'how to diagonalize':['Step 1: find all eigenvalues. Step 2: for each λ, find a basis for Eλ. Step 3: check geo=alg for all λ. Step 4: P = [eigenvectors as columns]. Step 5: D = diag(eigenvalues, matching order). Then A=PDP⁻¹.'],
+    'power':['Aᵏ = PDᵏP⁻¹. Since D is diagonal, Dᵏ = diag(λ₁ᵏ,...,λₙᵏ) — just raise each diagonal entry to the k-th power. This makes computing A¹⁰⁰⁰ completely tractable.'],
+    'similar':['A~B (similar) if B=P⁻¹AP for some invertible P. Similar matrices have: same characteristic polynomial, same eigenvalues, same det, same trace, same rank. They represent the same linear map in different bases.'],
+    'default':['Diagonalization: A=PDP⁻¹ where D is diagonal. P has eigenvectors as columns, D has eigenvalues on the diagonal (matching order). Works iff you have enough independent eigenvectors. What are you working on?']
+  },
+  proofs:{
+    'subspace proof':['Template 1: "We verify the 3 subspace conditions." Then (1) show 0⃗∈S by plugging in zeros. (2) Let u,v∈S, show u+v∈S by verifying the defining condition holds for u+v. (3) Let v∈S, c∈ℝ, show cv∈S. Conclude.'],
+    'linear independence proof':['Template 2: "Suppose c₁v₁+...+cₖvₖ=0⃗. We show all cᵢ=0." Then use dot products, invertibility, or row reduction to force each cᵢ to be zero. State "so the set is linearly independent" at the end.'],
+    'eigenvalue proof':['Template 3: "Let Av=λv with v≠0⃗." Then apply A repeatedly: A²v=A(λv)=λ(Av)=λ²v. Continue to get Aᵏv=λᵏv. Conclude λᵏ is an eigenvalue of Aᵏ with the same eigenvector v.'],
+    'iff proof':['Template 5: Label (⇒) and (⇐) clearly. (⇒) Assume P, derive Q. (⇐) Assume Q, derive P. Without both labels and both directions, you get at most half marks.'],
+    'invertibility proof':['Template 6: Use the chain — det(A)≠0 ↔ A invertible ↔ Null(A)={0⃗} ↔ columns lin. indep. ↔ rank=n ↔ Ax=b has unique solution for every b. Use whichever form connects to what you need.'],
+    'default':['Most MATH 136 proofs use one of 6 templates. Tell me what you are trying to prove and I will tell you exactly which template to use and how to start.']
+  },
+  review:{
+    'default':['For the exam: attempt every question (partial marks exist), write definitions clearly, label all proof directions (⇒ and ⇐), and show all row operations. What topic do you want to drill?']
+  }
+};
+
+function getTutorResponse(tid, userMsg) {
+  const kb = TUTOR_KB[tid] || TUTOR_KB.review;
+  const msg = userMsg.toLowerCase();
+  for (const [key, responses] of Object.entries(kb)) {
+    if (key !== 'default' && msg.includes(key)) {
+      return responses[Math.floor(Math.random() * responses.length)];
+    }
+  }
+  // Try cross-topic keywords
+  const crossTopic = {
+    'invertib': TUTOR_KB.invertibility?.invertible?.[0],
+    'eigenvalue': TUTOR_KB.eigen?.eigenvalue?.[0],
+    'eigenvector': TUTOR_KB.eigen?.eigenvector?.[0],
+    'determinant': TUTOR_KB.determinants?.compute?.[0],
+    'subspace': TUTOR_KB.subspaces?.subspace?.[0],
+    'basis': TUTOR_KB.subspaces?.basis?.[0],
+    'rank': TUTOR_KB.rref?.rank?.[0],
+    'null': TUTOR_KB.subspaces?.['null space']?.[0],
+    'kernel': TUTOR_KB.mappings?.kernel?.[0],
+    'projection': TUTOR_KB.orthogonality?.projection?.[0],
+    'proof': TUTOR_KB.proofs?.default?.[0],
+    'diag': TUTOR_KB.diag?.['how to diagonalize']?.[0],
+  };
+  for (const [key, resp] of Object.entries(crossTopic)) {
+    if (resp && msg.includes(key)) return resp;
+  }
+  // Generic helpful fallback
+  const fallbacks = [
+    `Great question on ${TOPICS.find(t=>t.id===tid)?.name}. Can you be more specific about what's confusing you? For example: are you stuck on the definition, a computation step, or a proof?`,
+    `For ${TOPICS.find(t=>t.id===tid)?.name}: start from the definition, then check the worked examples above. Which specific step is blocking you?`,
+    `Let's break it down. What exactly are you trying to do — compute something, prove something, or understand a concept?`
+  ];
+  return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+function init(){
+  buildHomGrid();
+  buildScreens();
+  setInterval(updateCountdown,1000);
+  updateCountdown();
+}
+
+function buildHomGrid(){
+  const g=document.getElementById('home-topic-grid');
+  if(!g) return;
+  g.innerHTML='';
+  TOPICS.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='topic-card';
+    d.id='tc-'+t.id;
+    d.onclick=()=>nav(t.id);
+    d.innerHTML=`
+      <div class="tc-top">
+        <div class="tc-name">${t.name}</div>
+        <div class="tc-badge b-${t.badge==='today'?'today':'thu'}">${t.badge==='today'?'Today':'Thursday'}</div>
+      </div>
+      <div class="tc-desc">${t.intro.substring(0,90)}...</div>
+      <div class="tc-bar"><div class="tc-bar-fill" id="tp-${t.id}" style="width:0%"></div></div>
+      <div class="tc-stats"><span class="tc-stat" id="ts-${t.id}">0 questions answered</span></div>`;
+    g.appendChild(d);
+  });
+}
+
+function buildScreens(){
+  const area=document.getElementById('content-area');
+  TOPICS.forEach(t=>{
+    const s=document.createElement('div');
+    s.className='screen';
+    s.id='screen-'+t.id;
+    s.innerHTML=buildLesson(t);
+    area.appendChild(s);
+    quizState[t.id]={qi:0,answered:[],rendered:false};
+    tutorHistory[t.id]=[];
+  });
+}
+
+function buildLesson(t){
+  const ti=TOPICS.findIndex(x=>x.id===t.id);
+  const prev=ti>0?TOPICS[ti-1]:null;
+  const next=ti<TOPICS.length-1?TOPICS[ti+1]:null;
+  return `
+    <div class="lesson-wrap">
+      <div class="lesson-main">
+        <div class="ls-heading">${t.name}</div>
+        <div class="ls-intro">${t.intro}</div>
+        ${t.concepts.length?`<div class="section-label">Core concepts</div>${t.concepts.map(c=>`<div class="concept-card"><div class="cc-title">${c.title}</div><p style="white-space:pre-line;font-size:13px;color:var(--text2);line-height:1.7">${c.body}</p></div>`).join('')}`:''}
+        ${t.examples.length?`<div class="section-label">Interactive examples</div>${t.examples.map((ex,ei)=>buildExample(t.id,ei,ex)).join('')}`:''}
+        <div class="section-label">Practice — multiple choice</div>
+        <div id="quiz-mcq-${t.id}"></div>
+        <div class="section-label" style="margin-top:16px">Practice — free response</div>
+        <div id="quiz-fr-${t.id}"></div>
+        <div class="lesson-footer">
+          ${prev?`<button class="btn-prev" onclick="nav('${prev.id}')">← ${prev.name}</button>`:'<div></div>'}
+          ${next?`<button class="btn-next-topic" onclick="nav('${next.id}')">${next.name} →</button>`:'<div></div>'}
+        </div>
+      </div>
+      <div class="lesson-side">
+        <div class="section-label">AI Tutor</div>
+        <div id="tutor-wrap-${t.id}"></div>
+      </div>
+    </div>`;
+}
+
+function buildExample(tid,ei,ex){
+  const id=`ex-${tid}-${ei}`;
+  const stepsHtml=ex.steps.map((s,i)=>`
+    <div class="ex-step ${i===0?'visible':''}" id="${id}-step-${i}">
+      <div class="ex-math">${s.math}</div>
+      <div class="ex-explain"><span>Step ${i+1}/${ex.steps.length}:</span> ${s.explain}</div>
+    </div>`).join('');
+  const dotsHtml=ex.steps.map((_,i)=>`<div class="ex-dot ${i===0?'active':''}" id="${id}-dot-${i}" onclick="exJump('${id}',${ex.steps.length},${i})"></div>`).join('');
+  return `<div class="example-box">
+    <div class="ex-header">
+      <div class="ex-title">${ex.title}</div>
+      <div class="ex-controls">
+        <div class="ex-step-counter" id="${id}-ctr">1 / ${ex.steps.length}</div>
+        <button class="ex-btn" id="${id}-prev" onclick="exStep('${id}',${ex.steps.length},-1)" disabled>← Prev</button>
+        <button class="ex-btn" id="${id}-next" onclick="exStep('${id}',${ex.steps.length},1)">Next →</button>
+      </div>
+    </div>
+    <div class="ex-body">${stepsHtml}</div>
+    <div class="ex-progress">${dotsHtml}</div>
+  </div>`;
+}
+
+// ─── EXAMPLE STEPPER ─────────────────────────────────────────────────────────
+const exCurrent={};
+function exStep(id,total,dir){
+  if(exCurrent[id]===undefined) exCurrent[id]=0;
+  exJump(id,total,Math.max(0,Math.min(total-1,exCurrent[id]+dir)));
+}
+function exJump(id,total,nxt){
+  if(exCurrent[id]===undefined) exCurrent[id]=0;
+  const cur=exCurrent[id];
+  const cs=document.getElementById(`${id}-step-${cur}`);
+  const ns=document.getElementById(`${id}-step-${nxt}`);
+  const cd=document.getElementById(`${id}-dot-${cur}`);
+  const nd=document.getElementById(`${id}-dot-${nxt}`);
+  if(cs) cs.classList.remove('visible');
+  if(ns) ns.classList.add('visible');
+  if(cd){cd.classList.remove('active');cd.classList.add('done');}
+  if(nd){nd.classList.remove('done');nd.classList.add('active');}
+  exCurrent[id]=nxt;
+  const ctr=document.getElementById(`${id}-ctr`);
+  if(ctr) ctr.textContent=`${nxt+1} / ${total}`;
+  const pb=document.getElementById(`${id}-prev`);
+  const nb=document.getElementById(`${id}-next`);
+  if(pb) pb.disabled=(nxt===0);
+  if(nb) nb.disabled=(nxt===total-1);
+  typeset(ns);
+}
+
+// ─── MATHJAX HELPER ──────────────────────────────────────────────────────────
+function typeset(el){
+  if(!el) return;
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetClear([el]);
+    MathJax.typesetPromise([el]).catch(err=>console.warn('MathJax error:',err));
+  }
+}
+function typesetId(id){
+  typeset(document.getElementById(id));
+}
+
+// ─── MCQ ─────────────────────────────────────────────────────────────────────
+function renderMCQ(tid){
+  const el=document.getElementById('quiz-mcq-'+tid);
+  if(!el) return;
+  const t=TOPICS.find(x=>x.id===tid);
+  if(!t||!t.mcq||!t.mcq.length){
+    el.innerHTML='<div class="info-box"><p>No MCQ for this topic.</p></div>';
+    return;
+  }
+  const qs=t.mcq;
+  const st=quizState[tid];
+  const qi=st.qi;
+  if(qi>=qs.length){
+    el.innerHTML='<div class="all-done"><p>All '+qs.length+' questions complete. Topic mastered.</p></div>';
+    typeset(el);
+    return;
+  }
+  const q=qs[qi];
+  const done=st.answered[qi]!==undefined;
+  const ua=done?st.answered[qi]:-1;
+  el.innerHTML=`
+    <div class="quiz-panel">
+      <div class="quiz-tabs">
+        <div class="qtab active">Question ${qi+1} of ${qs.length}</div>
+        <div style="padding:8px 14px;font-size:11px;color:var(--green);font-family:var(--mono)">${topicCorrect[tid]||0} correct</div>
+      </div>
+      <div class="quiz-pane active">
+        <div class="q-text" id="qtext-${tid}-${qi}">${q.q}</div>
+        <div class="options" id="opts-${tid}-${qi}">
+          ${q.opts.map((o,i)=>`<button class="opt${done?(i===q.ans?' reveal':(i===ua&&i!==q.ans?' wrong':'')):''}"
+            onclick="answerMCQ('${tid}',${i})" ${done?'disabled':''}><span class="opt-letter">${['A','B','C','D'][i]}.</span> <span class="opt-text">${o}</span></button>`).join('')}
+        </div>
+        <div class="q-feedback ${done?(ua===q.ans?'show fb-good':'show fb-bad'):''}" id="qfb-${tid}-${qi}">${done?(ua===q.ans?'✓ Correct. ':'✗ Incorrect. ')+q.exp:''}</div>
+        <div class="q-nav">
+          <div class="q-pts">+${done?(ua===q.ans?'20':'5'):20} XP per question</div>
+          <button class="btn-next ${done?'show':''}" id="qnext-${tid}" onclick="nextMCQ('${tid}')">${qi+1<qs.length?'Next →':'Done ✓'}</button>
+        </div>
+      </div>
+    </div>`;
+  // Typeset the newly inserted HTML
+  typeset(el);
+}
+
+function answerMCQ(tid,idx){
+  const t=TOPICS.find(x=>x.id===tid);
+  const st=quizState[tid];
+  const qi=st.qi;
+  if(st.answered[qi]!==undefined) return;
+  st.answered[qi]=idx;
+  const correct=idx===t.mcq[qi].ans;
+  if(!topicCorrect[tid]) topicCorrect[tid]=0;
+  if(!topicAnswered[tid]) topicAnswered[tid]=0;
+  topicAnswered[tid]++;
+  totalAnswered++;
+  if(correct){totalCorrect++;totalXP+=20;topicCorrect[tid]++;streak++;}
+  else{totalXP+=5;streak=0;}
+  updateStats();
+  updateTopicBar(tid);
+  renderMCQ(tid);
+}
+
+function nextMCQ(tid){
+  const t=TOPICS.find(x=>x.id===tid);
+  const st=quizState[tid];
+  if(st.qi+1>=t.mcq.length) st.qi=t.mcq.length;
+  else st.qi++;
+  renderMCQ(tid);
+}
+
+// ─── FREE RESPONSE ───────────────────────────────────────────────────────────
+function renderFR(tid){
+  const el=document.getElementById('quiz-fr-'+tid);
+  if(!el) return;
+  const t=TOPICS.find(x=>x.id===tid);
+  if(!t||!t.fr||!t.fr.length){
+    el.innerHTML='<div class="info-box"><p>No free response for this topic.</p></div>';
+    return;
+  }
+  el.innerHTML=t.fr.map((q,i)=>`
+    <div class="quiz-panel" style="margin-bottom:10px">
+      <div class="quiz-tabs"><div class="qtab active">Free response${t.fr.length>1?' '+(i+1):''}</div></div>
+      <div class="quiz-pane active">
+        <div class="q-text" id="frq-${tid}-${i}">${q.q}</div>
+        ${q.hint?`<div class="warn-box" style="margin-bottom:10px"><p><strong>Hint:</strong> ${q.hint}</p></div>`:''}
+        <textarea class="fr-area" id="fr-ta-${tid}-${i}" placeholder="Write your solution here..."></textarea>
+        <div>
+          <button class="fr-btn" onclick="showModel('${tid}',${i})">Show model answer</button>
+        </div>
+        <div class="fr-feedback" id="fr-fb-${tid}-${i}">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:8px;font-family:var(--mono)">Model answer:</div>
+          <div class="model-ans" id="fr-model-${tid}-${i}"></div>
+        </div>
+      </div>
+    </div>`).join('');
+  typeset(el);
+}
+
+function showModel(tid,i){
+  const t=TOPICS.find(x=>x.id===tid);
+  const fb=document.getElementById(`fr-fb-${tid}-${i}`);
+  const ma=document.getElementById(`fr-model-${tid}-${i}`);
+  if(fb&&ma){
+    fb.classList.add('show');
+    ma.textContent=t.fr[i].model;
+    typeset(fb);
+  }
+}
+
+// ─── TUTOR ───────────────────────────────────────────────────────────────────
+function renderTutor(tid){
+  const el=document.getElementById('tutor-wrap-'+tid);
+  if(!el) return;
+  const t=TOPICS.find(x=>x.id===tid);
+  const chips=(TUTOR_KB[tid]&&Object.keys(TUTOR_KB[tid]).filter(k=>k!=='default').slice(0,4))||[];
+  el.innerHTML=`
+    <div class="tutor-panel">
+      <div class="tutor-messages" id="tm-${tid}">
+        <div class="msg ai">Hi! I am your MATH 136 tutor for <strong>${t.name}</strong>. Ask me anything — definitions, worked examples, proof help, exam tips.</div>
+      </div>
+      <div class="tutor-prompts">
+        ${chips.map(c=>`<div class="tutor-chip" onclick="askTutor('${tid}','${c}')">${c}</div>`).join('')}
+        ${t.tutorChips?t.tutorChips.slice(0,2).map(c=>`<div class="tutor-chip" onclick="askTutor('${tid}','${c.replace(/'/g,"\'")}')">${c.length>35?c.substring(0,35)+'...':c}</div>`).join(''):''}
+      </div>
+      <div class="tutor-input-row">
+        <input class="tutor-input" id="ti-${tid}" type="text" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendTutor('${tid}')">
+        <button class="tutor-send" onclick="sendTutor('${tid}')">Ask</button>
+      </div>
+    </div>`;
+}
+
+function askTutor(tid,question){
+  const inp=document.getElementById('ti-'+tid);
+  if(inp){inp.value=question;sendTutor(tid);}
+}
+
+function sendTutor(tid){
+  const inp=document.getElementById('ti-'+tid);
+  const msgsEl=document.getElementById('tm-'+tid);
+  if(!inp||!inp.value.trim()) return;
+  const userMsg=inp.value.trim();
+  inp.value='';
+
+  const userDiv=document.createElement('div');
+  userDiv.className='msg user';
+  userDiv.textContent=userMsg;
+  msgsEl.appendChild(userDiv);
+  msgsEl.scrollTop=msgsEl.scrollHeight;
+
+  // Small delay to feel natural
+  const thinking=document.createElement('div');
+  thinking.className='msg ai thinking';
+  thinking.textContent='Thinking...';
+  msgsEl.appendChild(thinking);
+  msgsEl.scrollTop=msgsEl.scrollHeight;
+
+  setTimeout(()=>{
+    thinking.remove();
+    const response=getTutorResponse(tid, userMsg);
+    const aiDiv=document.createElement('div');
+    aiDiv.className='msg ai';
+    aiDiv.textContent=response;
+    msgsEl.appendChild(aiDiv);
+    msgsEl.scrollTop=msgsEl.scrollHeight;
+  }, 400+Math.random()*600);
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function nav(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const sc=document.getElementById('screen-'+id);
+  const ni=document.getElementById('ni-'+id);
+  if(sc) sc.classList.add('active');
+  if(ni) ni.classList.add('active');
+  const t=TOPICS.find(x=>x.id===id);
+  const pt=document.getElementById('page-title');
+  if(pt) pt.textContent=t?t.name:(id==='home'?'Dashboard':id);
+  if(id!=='home'){
+    visited[id]=true;
+    updateNavDot(id,'inprog');
+    if(!quizState[id].rendered){
+      quizState[id].rendered=true;
+      renderMCQ(id);
+      renderFR(id);
+      renderTutor(id);
+    }
+    updateStats();
+    // Typeset the entire screen after render
+    setTimeout(()=>typeset(sc), 100);
+  }
+  document.querySelector('.content').scrollTop=0;
+}
+
+// ─── STATS ───────────────────────────────────────────────────────────────────
+function updateStats(){
+  const xpPct=Math.min(100,Math.round((totalXP/800)*100));
+  const xf=document.getElementById('xp-fill');
+  const xn=document.getElementById('xp-n');
+  const sxp=document.getElementById('s-xp');
+  const sts=document.getElementById('s-streak');
+  const sacc=document.getElementById('s-acc');
+  const stop=document.getElementById('s-topics');
+  if(xf) xf.style.width=xpPct+'%';
+  if(xn) xn.textContent=totalXP;
+  if(sxp) sxp.textContent=totalXP;
+  if(sts) sts.textContent=streak;
+  const acc=totalAnswered>0?Math.round((totalCorrect/totalAnswered)*100):0;
+  if(sacc) sacc.textContent=totalAnswered>0?acc+'%':'—';
+  if(stop) stop.textContent=Object.keys(visited).length+'/'+TOPICS.length;
+}
+
+function updateTopicBar(tid){
+  const t=TOPICS.find(x=>x.id===tid);
+  if(!t) return;
+  const total=t.mcq?t.mcq.length:0;
+  const done=topicAnswered[tid]||0;
+  const pct=total?Math.round((done/total)*100):0;
+  const fill=document.getElementById('tp-'+tid);
+  if(fill) fill.style.width=pct+'%';
+  const stat=document.getElementById('ts-'+tid);
+  if(stat) stat.textContent=`${done} questions answered`;
+  if(pct>=100){
+    updateNavDot(tid,'done');
+    const tc=document.getElementById('tc-'+tid);
+    if(tc) tc.classList.add('complete');
+  }
+}
+
+function updateNavDot(tid,state){
+  const nd=document.getElementById('nd-'+tid);
+  if(!nd) return;
+  nd.className='nav-dot';
+  if(state) nd.classList.add(state);
+}
+
+function updateCountdown(){
+  const exam=new Date('2026-04-17T12:30:00');
+  const now=new Date();
+  const diff=exam-now;
+  const el=document.getElementById('countdown');
+  if(!el) return;
+  if(diff<=0){el.textContent='Exam now!';return;}
+  const h=Math.floor(diff/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  el.textContent=`${h}h ${m}m`;
+}
+
+// Add opt-letter style
+const style=document.createElement('style');
+style.textContent='.opt-letter{font-family:var(--mono);font-weight:500;color:var(--accent);margin-right:6px}.opt-text{vertical-align:middle}';
+document.head.appendChild(style);
+
+init();
+
+</script>
+</body>
+</html>
